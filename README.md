@@ -2,63 +2,97 @@
 
 Next.js 16 (App Router) · React 19 · TypeScript · SCSS Modules · Zod → JSON Schema · Playwright
 
-## 指令
+## Getting started
 
-| 指令 | 用途 |
+Requires Node.js 20.9+.
+
+```bash
+npm install
+npm run dev        # http://localhost:3000 → redirects to /zh or /en
+```
+
+## Scripts
+
+| Script | Purpose |
 |---|---|
-| `npm run dev` | 開發（JSON 改動即時生效） |
-| `npm run build` | 先驗證 content，再 SSG 全站 |
-| `npm run content:validate` | 只驗證 `/content` |
-| `npm run content:schema` | 由 zod 重新生成 `/schemas/*.schema.json` |
-| `npm run test:e2e` | Playwright（自動 build + start） |
+| `npm run dev` | Dev server (JSON content changes apply on reload) |
+| `npm run build` | Validates content, then statically generates every page |
+| `npm run start` | Serves the production build |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run content:validate` | Validates `/content` only |
+| `npm run content:schema` | Regenerates `/schemas/*.schema.json` from the Zod schemas |
+| `npm run test:e2e` | Playwright (builds and starts the app automatically on port 3100) |
+| `npm run test:e2e:ui` | Playwright UI mode |
 
-首次跑測試：`npx playwright install chromium`，或用系統 Chrome：`CHROME_PATH=/path/to/chrome npm run test:e2e`。
+First test run: `npx playwright install chromium`, or use an existing Chrome with `CHROME_PATH=/path/to/chrome npm run test:e2e`.
+Schema-only tests (no browser): `npx playwright test --project=content`.
 
-## 內容結構
+## Content
 
 ```
 content/
-  site.json              公司資料、聯絡、預設 SEO
-  categories.json        兩層分類 + 每個 category 指定 template（print / event / online）
+  site.json              Company info, contact details, default SEO
+  categories.json        Two-level taxonomy; each category declares a template (print / event / online)
   pages/home|about|contact.json
-  projects/<slug>.json   一個項目一個檔，檔名必須 = slug
-schemas/                 自動生成，JSON 檔的 "$schema" 指向這裡 → VS Code 自動完成
+  projects/<slug>.json   One file per project; filename must equal slug
+schemas/                 Generated — the "$schema" key in each JSON file points here for editor autocomplete
 ```
 
-- 所有文字欄位都是 `{ "zh": "...", "en": "..." }`，缺任何一種語言 build 會失敗。
-- `project.details.template` 必須同所屬 category 的 template 一致；各 template 有自己的欄位（print → `specs`，event → `date/venue/highlights/videoUrl`，online → `deliverables/platform/liveUrl`）。
-- 驗證亦檢查：未知欄位（打錯字）、重複 slug、分類不存在、圖片不在 `/public`。
+- Every user-facing string is `{ "zh": "...", "en": "..." }`. A missing or empty translation fails the build.
+- `project.details.template` must match its category's template. Each template has its own fields:
+  - `print` → `specs`
+  - `event` → `date`, `venue`, `highlights`, `videoUrl`
+  - `online` → `deliverables`, `platform`, `liveUrl`
+- Validation also rejects unknown fields (typos), duplicate slugs, unknown categories/subcategories, and images missing from `/public`. Errors name the file and field.
 
-### 加新 template
-1. `src/content/schema.ts` 加 `XxxDetails` 並放入 `ProjectDetails` union、`TemplateName` enum
-2. `src/components/templates/XxxTemplate.tsx`
-3. `ProjectTemplate.tsx` 的 `switch` 加 case（漏加會 type error）
-4. `npm run content:schema`
+### Adding a project
+
+1. Copy an existing file in `content/projects/` to `<slug>.json` and edit it.
+2. Put images in `public/images/projects/<slug>/`.
+3. Run `npm run content:validate`.
+
+### Adding a template
+
+1. Add `XxxDetails` in `src/content/schema.ts` and include it in the `ProjectDetails` union and the `TemplateName` enum.
+2. Create `src/components/templates/XxxTemplate.tsx`.
+3. Add a case to the `switch` in `ProjectTemplate.tsx` (a missing case is a type error).
+4. Run `npm run content:schema`.
 
 ## i18n
-- URL：`/zh/...`、`/en/...`；`/` 依 cookie → Accept-Language → 預設 `zh` 轉向（`src/proxy.ts`）
-- UI 字串：`src/i18n/dictionaries/{en,zh}.ts`，`zh` 用 `satisfies Dictionary`，漏 key 會 type error
+
+- URLs: `/zh/...` and `/en/...`. Requests to `/` (or any path without a locale) are redirected by `src/proxy.ts` using the `NEXT_LOCALE` cookie → `Accept-Language` → default `zh`.
+- UI strings live in `src/i18n/dictionaries/{en,zh}.ts`. `zh` uses `satisfies Dictionary`, so a missing key is a type error.
+- Unknown paths render a localized 404 (`src/app/[lang]/not-found.tsx` via a catch-all route).
 
 ## SEO
-每頁：title template、description、canonical、hreflang（zh-HK / en / x-default）、Open Graph；
-JSON-LD：Organization（全站）、BreadcrumbList、CreativeWork（項目頁）；`/sitemap.xml`（含 alternates）、`/robots.txt`。
-上線前改 `content/site.json` 的 `url`。
 
-## 樣式（SCSS Modules）
+- Every page: title template, meta description, canonical, hreflang (`zh-HK` / `en` / `x-default`), Open Graph.
+- JSON-LD: `Organization` (site-wide), `BreadcrumbList`, `CreativeWork` (project pages).
+- `/sitemap.xml` (with language alternates) and `/robots.txt`.
+- **Before launch:** set `url` in `content/site.json` to the production domain; canonicals, sitemap and OG URLs are built from it.
+
+## Styles (SCSS Modules)
 
 ```
 src/styles/
-  _tokens.scss     顏色、字級、間距、breakpoint、container（唯一需要改的地方）
-  _functions.scss  color(fg) / space(4) / text(lg) → 輸出 var(--…)，打錯名 compile 失敗
+  _tokens.scss     Colours, type scale, spacing, breakpoints, container — the only file to change for branding
+  _functions.scss  color(fg) / space(4) / text(lg) → emit var(--…); unknown names fail at compile time
   _mixins.scss     up(md) / down(md) / container / list-reset / visually-hidden / button-solid
-  _root.scss       由 token maps 生成 :root CSS custom properties
-  _index.scss      @forward 以上全部
-  globals.scss     reset + base（只在 layout import 一次）
+  _root.scss       Generates :root CSS custom properties from the token maps
+  _index.scss      @forwards all of the above
+  globals.scss     Reset and base styles (imported once in the layout)
 ```
 
-每個 component 的 `*.module.scss` 第一行：`@use "styles" as *;`（`next.config.ts` 已設 `sassOptions.loadPaths`）。
-Runtime 值用 CSS variables（可 theme、devtools 可改）；breakpoint 用 SCSS（media query 不能用 var）。
+Start every `*.module.scss` with `@use "styles" as *;` (resolved via `sassOptions.loadPaths` in `next.config.ts`).
+Runtime values are CSS custom properties (themeable, editable in devtools); breakpoints stay in SCSS because media queries can't use `var()`.
 
-## 待定
-- 英文公司名（暫用 "Chuang Si Creative"）、聯絡資料、所有示範內容及圖片（`scripts/make-placeholders.mjs` 只為示範，換圖後刪除）
-- 視覺設計：`src/styles/_tokens.scss`
+## Testing
+
+- `tests/content/` — Node-only tests that break the content in a temp copy and assert the loader rejects it; also checks `/schemas` is in sync with the Zod source.
+- `tests/e2e/` — locale routing, language switcher, navigation, portfolio filtering, all three project templates, SEO head, sitemap/robots, no-JS rendering. Runs on desktop and mobile viewports.
+- CI: `.github/workflows/ci.yml` runs typecheck and the full Playwright suite on every push and PR.
+
+## Open items
+
+- English company name (placeholder: "Chuang Si Creative"), contact details, and all sample content and images. `scripts/make-placeholders.mjs` only exists for the samples — delete it once real images are in.
+- Visual design: update `src/styles/_tokens.scss` and component styles once the design is final.
