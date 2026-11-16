@@ -10,7 +10,8 @@
     "content:validate": "tsx scripts/validate-content.ts",
     "content:schema": "tsx scripts/generate-schemas.ts",
     "test:e2e": "playwright test",
-    "test:e2e:ui": "playwright test --ui"
+    "test:e2e:ui": "playwright test --ui",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
     "next": "^16.4.6",

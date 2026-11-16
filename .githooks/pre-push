@@ -1,0 +1,18 @@
+#!/bin/sh
+# Runs typecheck + the full Playwright suite before every push.
+# Installed via `npm install` (prepare script → git config core.hooksPath .githooks).
+# Do not bypass with --no-verify — see CLAUDE.md.
+set -e
+
+echo "▶ pre-push: typecheck"
+npm run --silent typecheck
+
+echo "▶ pre-push: Playwright (npm run test:e2e)"
+if ! npm run --silent test:e2e; then
+  echo ""
+  echo "✗ Playwright failed — push aborted. Fix the failures and push again."
+  echo "  Report: npx playwright show-report"
+  exit 1
+fi
+
+echo "✓ pre-push checks passed"
