@@ -1,0 +1,24 @@
+@use "sass:map";
+@use "tokens";
+
+// Runtime values via CSS custom properties (themable, inspectable in devtools).
+@function color($name) {
+  @if not map.has-key(tokens.$colors, $name) {
+    @error "Unknown color `#{$name}`";
+  }
+  @return var(--color-#{$name});
+}
+
+@function space($step) {
+  @if not map.has-key(tokens.$spaces, $step) {
+    @error "Unknown space `#{$step}`";
+  }
+  @return var(--space-#{$step});
+}
+
+@function text($size) {
+  @if not map.has-key(tokens.$font-sizes, $size) {
+    @error "Unknown font size `#{$size}`";
+  }
+  @return var(--text-#{$size});
+}

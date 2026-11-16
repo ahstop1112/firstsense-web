@@ -1,0 +1,24 @@
+@use "styles" as *;
+
+.article {
+  max-width: 48rem;
+}
+.article h1 {
+  font-size: text(3xl);
+}
+.values {
+  list-style: none;
+  padding: 0;
+  margin: space(6) 0 0;
+  display: grid;
+  gap: space(5);
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+.values h2 {
+  font-size: text(lg);
+  margin: 0 0 space(2);
+}
+.values p {
+  margin: 0;
+  color: color(muted);
+}

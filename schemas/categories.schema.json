@@ -1,0 +1,282 @@
+{
+  "title": "categories",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "Editor hint, ignored at runtime",
+      "type": "string"
+    },
+    "categories": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "description": "URL segment, kebab-case"
+          },
+          "template": {
+            "type": "string",
+            "enum": [
+              "print",
+              "event",
+              "online"
+            ],
+            "description": "Which project detail layout this category uses"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "title": {
+            "type": "object",
+            "properties": {
+              "zh": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "zh",
+              "en"
+            ],
+            "additionalProperties": false,
+            "description": "Text in every supported locale"
+          },
+          "description": {
+            "type": "object",
+            "properties": {
+              "zh": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "zh",
+              "en"
+            ],
+            "additionalProperties": false,
+            "description": "Text in every supported locale"
+          },
+          "cover": {
+            "type": "object",
+            "properties": {
+              "src": {
+                "type": "string",
+                "pattern": "^\\/images\\/.+\\.(jpe?g|png|webp|avif|svg)$",
+                "description": "Path relative to /public, e.g. /images/projects/foo/cover.jpg"
+              },
+              "alt": {
+                "type": "object",
+                "properties": {
+                  "zh": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "zh",
+                  "en"
+                ],
+                "additionalProperties": false,
+                "description": "Alt text — required for accessibility and SEO"
+              },
+              "width": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "height": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "src",
+              "alt",
+              "width",
+              "height"
+            ],
+            "additionalProperties": false
+          },
+          "seo": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "object",
+                "properties": {
+                  "zh": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "zh",
+                  "en"
+                ],
+                "additionalProperties": false,
+                "description": "Text in every supported locale"
+              },
+              "description": {
+                "type": "object",
+                "properties": {
+                  "zh": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "zh",
+                  "en"
+                ],
+                "additionalProperties": false,
+                "description": "Text in every supported locale"
+              }
+            },
+            "additionalProperties": false
+          },
+          "subcategories": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "slug": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                  "description": "URL segment, kebab-case"
+                },
+                "title": {
+                  "type": "object",
+                  "properties": {
+                    "zh": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "zh",
+                    "en"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Text in every supported locale"
+                },
+                "description": {
+                  "type": "object",
+                  "properties": {
+                    "zh": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "zh",
+                    "en"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Text in every supported locale"
+                },
+                "seo": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "object",
+                      "properties": {
+                        "zh": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "en": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "zh",
+                        "en"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Text in every supported locale"
+                    },
+                    "description": {
+                      "type": "object",
+                      "properties": {
+                        "zh": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "en": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "zh",
+                        "en"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Text in every supported locale"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "slug",
+                "title",
+                "description"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "slug",
+          "template",
+          "order",
+          "title",
+          "description",
+          "subcategories"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "categories"
+  ],
+  "additionalProperties": false
+}

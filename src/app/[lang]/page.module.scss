@@ -1,0 +1,61 @@
+@use "styles" as *;
+
+.hero {
+  padding: space(8) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: space(4);
+}
+.heroHeading {
+  font-size: text(4xl);
+  line-height: 1.15;
+  margin: 0;
+}
+.lead {
+  font-size: text(lg);
+  color: color(muted);
+  margin: 0;
+}
+.cta {
+  padding: space(3) space(5);
+  background: color(fg);
+  color: color(bg);
+}
+.section {
+  margin-top: space(8);
+}
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.services {
+  @include list-reset;
+  display: grid;
+  gap: space(5);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+.service {
+  border-top: 2px solid color(fg);
+  padding-top: space(3);
+}
+.service h3 {
+  margin: 0 0 space(2);
+}
+.service p {
+  color: color(muted);
+  margin: 0 0 space(3);
+}
+.tags {
+  @include list-reset;
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2);
+  font-size: text(sm);
+}
+.tags a {
+  display: inline-block;
+  padding: space(1) space(2);
+  border: 1px solid color(border);
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "../schemas/site.schema.json",
+  "name": { "zh": "創視", "en": "Chuang Si Creative" },
+  "tagline": { "zh": "印刷 · 活動製作 · 數碼方案", "en": "Print · Events & Production · Digital" },
+  "url": "https://www.example.com",
+  "logo": { "src": "/images/logo.svg", "alt": { "zh": "創視標誌", "en": "Chuang Si Creative logo" }, "width": 160, "height": 48 },
+  "defaultSeo": {
+    "title": { "zh": "創視｜香港印刷、活動製作及數碼設計", "en": "Chuang Si Creative | Print, Events & Digital Design in Hong Kong" },
+    "description": {
+      "zh": "創視提供一站式印刷品設計、活動及產品製作、eDM 與網站設計服務。",
+      "en": "One-stop print design, event and product production, eDM and website design in Hong Kong."
+    },
+    "ogImage": { "src": "/images/og-default.svg", "alt": { "zh": "創視", "en": "Chuang Si Creative" }, "width": 1200, "height": 630 }
+  },
+  "contact": {
+    "phone": "+852 0000 0000",
+    "whatsapp": "85200000000",
+    "email": "hello@example.com",
+    "address": { "zh": "香港九龍（地址待定）", "en": "Kowloon, Hong Kong (TBC)" },
+    "hours": { "zh": "星期一至五 上午10時至下午7時", "en": "Mon–Fri, 10am–7pm" }
+  },
+  "social": [
+    { "platform": "instagram", "url": "https://www.instagram.com/" },
+    { "platform": "facebook", "url": "https://www.facebook.com/" }
+  ]
+}

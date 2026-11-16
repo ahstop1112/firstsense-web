@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/page-home.schema.json",
+  "hero": {
+    "heading": { "zh": "將創意化為看得見的成果", "en": "Turning ideas into things you can see" },
+    "subheading": { "zh": "印刷、活動製作及數碼設計，一站式完成。", "en": "Print, events and digital — all in one place." },
+    "cta": { "zh": "瀏覽作品", "en": "See our work" }
+  },
+  "servicesHeading": { "zh": "我們的服務", "en": "What we do" },
+  "featuredHeading": { "zh": "精選作品", "en": "Featured work" }
+}

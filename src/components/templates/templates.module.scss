@@ -1,0 +1,89 @@
+@use "styles" as *;
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: space(5);
+}
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
+}
+.title {
+  font-size: text(3xl);
+  margin: 0;
+}
+.summary {
+  font-size: text(lg);
+  color: color(muted);
+  margin: 0;
+}
+.meta {
+  display: flex;
+  gap: space(5);
+  margin: 0;
+  font-size: text(sm);
+}
+.meta dt,
+.specs dt {
+  color: color(muted);
+}
+.meta dd,
+.specs dd {
+  margin: 0;
+}
+.cover {
+  width: 100%;
+  height: auto;
+}
+.layout {
+  display: grid;
+  gap: space(6);
+  grid-template-columns: 2fr 1fr;
+}
+.body p {
+  margin: 0 0 space(3);
+}
+.aside {
+  border-left: 1px solid color(border);
+  padding-left: space(4);
+}
+.asideHeading {
+  font-size: text(base);
+  margin: space(4) 0 space(2);
+}
+.asideHeading:first-child {
+  margin-top: 0;
+}
+.specs {
+  display: grid;
+  gap: space(3);
+  margin: 0;
+}
+.list {
+  margin: 0;
+  padding-left: space(4);
+}
+.button {
+  @include button-solid;
+  margin-top: space(4);
+}
+.gallery {
+  display: grid;
+  gap: space(3);
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+}
+.gallery img {
+  width: 100%;
+  height: auto;
+}
+@include down(md) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .aside {
+    border-left: 0;
+    padding-left: 0;
+  }
+}

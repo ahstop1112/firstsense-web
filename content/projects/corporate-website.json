@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schemas/project.schema.json",
+  "slug": "corporate-website",
+  "category": "online",
+  "subcategory": "website",
+  "title": { "zh": "企業網站", "en": "Corporate Website" },
+  "summary": { "zh": "（示範）中英雙語企業網站設計及開發。", "en": "(Sample) Bilingual corporate website design and build." },
+  "year": 2026,
+  "publishedAt": "2026-08-18",
+  "featured": true,
+  "cover": { "src": "/images/projects/corporate-website/cover.svg", "alt": { "zh": "企業網站截圖", "en": "Corporate website screenshot" }, "width": 1200, "height": 900 },
+  "details": {
+    "template": "online",
+    "liveUrl": "https://www.example.com/",
+    "deliverables": [
+      { "zh": "UI 設計", "en": "UI design" },
+      { "zh": "Next.js 開發", "en": "Next.js development" },
+      { "zh": "SEO 設定", "en": "SEO setup" }
+    ]
+  }
+}

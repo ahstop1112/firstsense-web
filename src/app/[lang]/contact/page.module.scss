@@ -1,0 +1,23 @@
+@use "styles" as *;
+
+.heading {
+  font-size: text(3xl);
+  margin: 0 0 space(2);
+}
+.intro {
+  color: color(muted);
+}
+.list {
+  display: grid;
+  gap: space(4);
+  max-width: 32rem;
+  margin: space(5) 0 0;
+}
+.list dt {
+  font-size: text(sm);
+  color: color(muted);
+}
+.list dd {
+  margin: 0;
+  font-size: text(lg);
+}

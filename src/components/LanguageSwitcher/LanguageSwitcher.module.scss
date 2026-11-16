@@ -1,0 +1,16 @@
+@use "styles" as *;
+
+.switcher {
+  display: flex;
+  gap: space(2);
+  font-size: text(sm);
+}
+.link {
+  color: color(muted);
+}
+.link:hover {
+  color: color(fg);
+}
+.active {
+  font-weight: 600;
+}

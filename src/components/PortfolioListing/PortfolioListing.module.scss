@@ -1,0 +1,40 @@
+@use "styles" as *;
+
+.header h1 {
+  margin: 0 0 space(2);
+  font-size: text(3xl);
+}
+.intro {
+  color: color(muted);
+  margin: 0;
+}
+.filters {
+  margin: space(5) 0;
+}
+.filters ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2);
+  margin: 0;
+  padding: 0;
+}
+.filters a {
+  display: inline-block;
+  padding: space(1) space(3);
+  border: 1px solid color(border);
+}
+.filters a[aria-current="page"],
+.filters a[data-active] {
+  background: color(fg);
+  color: color(bg);
+  border-color: color(fg);
+}
+.sub {
+  margin-top: space(2) !important;
+  font-size: text(sm);
+}
+.count {
+  color: color(muted);
+  font-size: text(sm);
+}

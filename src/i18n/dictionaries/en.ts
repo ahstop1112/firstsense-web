@@ -1,0 +1,60 @@
+/**
+ * UI strings (chrome around the content). Content itself lives in /content.
+ * `en` defines the shape; every other locale must satisfy `Dictionary`,
+ * so a missing key is a TypeScript error.
+ */
+const en = {
+  nav: {
+    home: "Home",
+    services: "Services",
+    portfolio: "Portfolio",
+    about: "About us",
+    contact: "Contact us",
+    skipToContent: "Skip to content",
+    menu: "Menu",
+    languageSwitcher: "Change language",
+  },
+  portfolio: {
+    heading: "Portfolio",
+    intro: "Selected work across print, events and digital.",
+    all: "All",
+    viewProject: "View project",
+    viewAll: "View all",
+    empty: "No projects yet.",
+    projectCount: (n: number) => (n === 1 ? "1 project" : `${n} projects`),
+  },
+  project: {
+    client: "Client",
+    year: "Year",
+    category: "Category",
+    specs: "Specifications",
+    date: "Date",
+    venue: "Venue",
+    highlights: "Highlights",
+    watchVideo: "Watch video",
+    platform: "Platform",
+    deliverables: "Deliverables",
+    visitSite: "Visit site",
+    gallery: "Gallery",
+    related: "More in this category",
+  },
+  contact: {
+    phone: "Phone",
+    whatsapp: "WhatsApp",
+    email: "Email",
+    address: "Address",
+    hours: "Hours",
+  },
+  footer: {
+    rights: (year: number, name: string) => `© ${year} ${name}. All rights reserved.`,
+  },
+  notFound: {
+    heading: "Page not found",
+    body: "The page you're looking for doesn't exist or has moved.",
+    back: "Back to home",
+  },
+  breadcrumb: "Breadcrumb",
+};
+
+export type Dictionary = typeof en;
+export default en;

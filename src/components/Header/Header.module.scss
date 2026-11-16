@@ -1,0 +1,79 @@
+@use "styles" as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color(bg);
+  border-bottom: 1px solid color(border);
+}
+.inner {
+  @include container;
+  padding-block: space(3);
+  display: flex;
+  align-items: center;
+  gap: space(4);
+}
+.brand {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.nav {
+  flex: 1;
+}
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(4);
+  @include list-reset;
+}
+.item {
+  position: relative;
+}
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 10rem;
+  margin: 0;
+  padding: space(2) 0;
+  list-style: none;
+  background: color(bg);
+  border: 1px solid color(border);
+}
+.submenu a {
+  display: block;
+  padding: space(1) space(3);
+}
+.item:hover > .submenu,
+.item:focus-within > .submenu {
+  display: block;
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: space(2);
+  top: space(2);
+  padding: space(2);
+  background: color(fg);
+  color: color(bg);
+}
+@include down(md) {
+  .inner {
+    flex-wrap: wrap;
+  }
+  .nav {
+    order: 3;
+    flex-basis: 100%;
+    overflow-x: auto;
+  }
+  .menu {
+    flex-wrap: nowrap;
+  }
+  .submenu {
+    display: none !important;
+  }
+}

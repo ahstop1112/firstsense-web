@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/page-about.schema.json",
+  "seo": {
+    "description": { "zh": "認識創視的團隊及服務理念。", "en": "Meet the team behind Chuang Si Creative and how we work." }
+  },
+  "heading": { "zh": "關於我們", "en": "About us" },
+  "intro": [
+    { "zh": "（示範內容）創視是一間位於香港的創意製作公司。", "en": "(Sample copy) Chuang Si Creative is a Hong Kong creative production studio." },
+    { "zh": "（示範內容）我們由設計到製作一手包辦，確保品質一致。", "en": "(Sample copy) We handle everything from design to production for consistent quality." }
+  ],
+  "values": [
+    { "title": { "zh": "一站式", "en": "One-stop" }, "text": { "zh": "設計、印刷、製作同一團隊跟進。", "en": "Design, print and production by one team." } },
+    { "title": { "zh": "準時", "en": "On time" }, "text": { "zh": "清晰時間表，準時交付。", "en": "Clear timelines, delivered on schedule." } }
+  ]
+}

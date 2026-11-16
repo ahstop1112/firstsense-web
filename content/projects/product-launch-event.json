@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/project.schema.json",
+  "slug": "product-launch-event",
+  "category": "event-production",
+  "subcategory": "event",
+  "title": { "zh": "新產品發佈會", "en": "Product Launch Event" },
+  "summary": { "zh": "（示範）200 人新產品發佈會的場地佈置及製作。", "en": "(Sample) Setup and production for a 200-guest product launch." },
+  "body": [
+    { "zh": "負責背幕、展板及接待區設計與搭建。", "en": "We designed and built the backdrop, display panels and reception area." }
+  ],
+  "client": { "zh": "示範客戶", "en": "Sample Client" },
+  "year": 2026,
+  "publishedAt": "2026-05-12",
+  "featured": true,
+  "cover": { "src": "/images/projects/product-launch-event/cover.svg", "alt": { "zh": "發佈會場地", "en": "Launch event venue" }, "width": 1200, "height": 900 },
+  "details": {
+    "template": "event",
+    "date": "2026-05-10",
+    "venue": { "zh": "香港會議展覽中心", "en": "Hong Kong Convention and Exhibition Centre" },
+    "highlights": [
+      { "zh": "6 米 LED 背幕", "en": "6 m LED backdrop" },
+      { "zh": "48 小時內完成搭建", "en": "Built within 48 hours" }
+    ]
+  }
+}

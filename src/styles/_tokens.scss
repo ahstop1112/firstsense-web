@@ -1,0 +1,40 @@
+// Design tokens — single source. Replace values once the design is signed off.
+// SCSS maps feed both compile-time helpers (breakpoints) and runtime CSS custom properties.
+
+$colors: (
+  bg: #ffffff,
+  fg: #111111,
+  muted: #666666,
+  border: #e5e5e5,
+  accent: #111111,
+);
+
+$font-sans: "Helvetica Neue", Arial, "PingFang HK", "Noto Sans HK", "Microsoft JhengHei", sans-serif;
+
+$font-sizes: (
+  sm: 0.875rem,
+  base: 1rem,
+  lg: 1.125rem,
+  2xl: 1.5rem,
+  3xl: 2rem,
+  4xl: clamp(2rem, 5vw, 3.5rem),
+);
+
+$spaces: (
+  1: 0.25rem,
+  2: 0.5rem,
+  3: 0.75rem,
+  4: 1rem,
+  5: 1.5rem,
+  6: 2rem,
+  8: 4rem,
+);
+
+$breakpoints: (
+  sm: 480px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1280px,
+);
+
+$container: 75rem;

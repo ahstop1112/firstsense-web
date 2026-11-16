@@ -1,0 +1,16 @@
+@use "tokens";
+
+// Emits :root custom properties from the token maps.
+:root {
+  @each $name, $value in tokens.$colors {
+    --color-#{$name}: #{$value};
+  }
+  @each $name, $value in tokens.$font-sizes {
+    --text-#{$name}: #{$value};
+  }
+  @each $name, $value in tokens.$spaces {
+    --space-#{$name}: #{$value};
+  }
+  --font-sans: #{tokens.$font-sans};
+  --container: #{tokens.$container};
+}

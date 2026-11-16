@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/project.schema.json",
+  "slug": "spring-fair-flyer",
+  "category": "printing",
+  "subcategory": "flyer",
+  "title": { "zh": "春季市集宣傳單張", "en": "Spring Fair Flyer" },
+  "summary": { "zh": "（示範）為社區春季市集設計及印刷的 A5 宣傳單張。", "en": "(Sample) A5 flyer designed and printed for a community spring fair." },
+  "body": [
+    { "zh": "以明亮色調配合手繪插圖，突出市集的親子氣氛。", "en": "Bright colours and hand-drawn illustrations set a family-friendly tone." }
+  ],
+  "client": { "zh": "示範客戶", "en": "Sample Client" },
+  "year": 2026,
+  "publishedAt": "2026-03-01",
+  "featured": true,
+  "cover": { "src": "/images/projects/spring-fair-flyer/cover.svg", "alt": { "zh": "春季市集單張封面", "en": "Spring fair flyer cover" }, "width": 1200, "height": 900 },
+  "gallery": [],
+  "tags": [{ "zh": "單張", "en": "Flyer" }],
+  "details": {
+    "template": "print",
+    "specs": [
+      { "label": { "zh": "尺寸", "en": "Size" }, "value": { "zh": "A5（148 × 210 毫米）", "en": "A5 (148 × 210 mm)" } },
+      { "label": { "zh": "紙張", "en": "Paper" }, "value": { "zh": "157gsm 雙粉紙", "en": "157gsm art paper" } },
+      { "label": { "zh": "數量", "en": "Quantity" }, "value": { "zh": "5,000 張", "en": "5,000 pcs" } }
+    ]
+  }
+}
