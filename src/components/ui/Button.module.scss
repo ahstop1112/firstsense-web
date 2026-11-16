@@ -1,0 +1,71 @@
+@use "styles" as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+  font-size: text(sm);
+  font-weight: 500;
+  line-height: 1;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+
+  svg {
+    transition: transform 0.2s;
+  }
+  &:hover svg {
+    transform: translateX(3px);
+  }
+
+  @include reduced-motion {
+    transition: none;
+    &:hover svg {
+      transform: none;
+    }
+  }
+}
+
+.primary,
+.dark,
+.outline {
+  padding: space(3) space(5);
+  border-radius: radius(sm);
+  border: 1px solid transparent;
+}
+
+.primary {
+  background: color(accent);
+  color: color(on-accent);
+  &:hover {
+    background: color(accent-hover);
+  }
+}
+
+.dark {
+  background: color(dark-raised);
+  color: color(on-dark);
+  border-color: color(dark-border);
+  &:hover {
+    border-color: color(on-dark-muted);
+  }
+}
+
+.outline {
+  border-color: color(border);
+  background: color(bg);
+  color: color(fg);
+  &:hover {
+    border-color: color(fg);
+  }
+}
+
+.link {
+  padding-block: space(1);
+  border-bottom: 1px solid currentColor;
+  &:hover {
+    color: color(accent);
+  }
+}

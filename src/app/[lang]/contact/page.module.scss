@@ -1,23 +1,28 @@
 @use "styles" as *;
 
-.heading {
-  font-size: text(3xl);
-  margin: 0 0 space(2);
-}
-.intro {
-  color: color(muted);
-}
-.list {
+.grid {
   display: grid;
   gap: space(4);
-  max-width: 32rem;
-  margin: space(5) 0 0;
-}
-.list dt {
-  font-size: text(sm);
-  color: color(muted);
-}
-.list dd {
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
   margin: 0;
-  font-size: text(lg);
+}
+
+.card {
+  padding: space(5) space(6);
+  background: color(bg);
+  border-top: 2px solid color(accent);
+
+  dt {
+    margin-bottom: space(2);
+    color: color(muted);
+    @include mono-label;
+  }
+  dd {
+    margin: 0;
+    font-size: text(lg);
+    font-weight: 500;
+  }
+  a:hover {
+    color: color(accent);
+  }
 }

@@ -4,6 +4,8 @@ import { getCategories, getSite } from "@/content";
 import { getDictionary, t, type Locale } from "@/i18n";
 import { routes } from "@/lib/routes";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher/LanguageSwitcher";
+import { Icon } from "@/components/ui/Icon";
+import { NavShell } from "./NavShell";
 import styles from "./Header.module.scss";
 
 export function Header({ locale }: { locale: Locale }) {
@@ -28,20 +30,33 @@ export function Header({ locale }: { locale: Locale }) {
           />
         </Link>
 
-        <nav aria-label={dict.nav.menu} className={styles.nav}>
+        <NavShell label={dict.nav.menu} openLabel={dict.nav.openMenu} closeLabel={dict.nav.closeMenu}>
           <ul className={styles.menu}>
-            {categories.map((c) => (
-              <li key={c.slug} className={styles.item}>
-                <Link href={routes.category(locale, c.slug)}>{t(c.title, locale)}</Link>
-                <ul className={styles.submenu}>
-                  {c.subcategories.map((s) => (
-                    <li key={s.slug}>
-                      <Link href={routes.subcategory(locale, c.slug, s.slug)}>{t(s.title, locale)}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
+            <li className={styles.item}>
+              <Link href={routes.home(locale)}>{dict.nav.home}</Link>
+            </li>
+            <li className={`${styles.item} ${styles.hasSub}`}>
+              <span className={styles.subTrigger}>
+                {dict.nav.services}
+                <Icon name="chevron-down" size={14} />
+              </span>
+              <ul className={styles.submenu}>
+                {categories.map((c) => (
+                  <li key={c.slug}>
+                    <Link href={routes.category(locale, c.slug)} className={styles.subHeading}>
+                      {t(c.title, locale)}
+                    </Link>
+                    <ul>
+                      {c.subcategories.map((s) => (
+                        <li key={s.slug}>
+                          <Link href={routes.subcategory(locale, c.slug, s.slug)}>{t(s.title, locale)}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            </li>
             <li className={styles.item}>
               <Link href={routes.portfolio(locale)}>{dict.nav.portfolio}</Link>
             </li>
@@ -49,10 +64,12 @@ export function Header({ locale }: { locale: Locale }) {
               <Link href={routes.about(locale)}>{dict.nav.about}</Link>
             </li>
             <li className={styles.item}>
-              <Link href={routes.contact(locale)}>{dict.nav.contact}</Link>
+              <Link href={routes.contact(locale)} className={styles.cta}>
+                {dict.nav.contact}
+              </Link>
             </li>
           </ul>
-        </nav>
+        </NavShell>
 
         <LanguageSwitcher current={locale} label={dict.nav.languageSwitcher} />
       </div>

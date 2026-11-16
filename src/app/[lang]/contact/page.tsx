@@ -3,13 +3,20 @@ import { getDictionary, t } from "@/i18n";
 import { assertLocale } from "@/lib/locale";
 import { routes } from "@/lib/routes";
 import { buildMetadata } from "@/lib/seo";
-import { Breadcrumbs } from "@/components/Breadcrumbs/Breadcrumbs";
+import { PageHero } from "@/components/PageHero/PageHero";
+import { Section } from "@/components/ui/Section";
 import styles from "./page.module.scss";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">) {
   const locale = assertLocale((await params).lang);
   const { contact } = getPages();
-  return buildMetadata({ locale, path: routes.contact, title: t(contact.heading, locale), description: t(contact.intro, locale), seo: contact.seo });
+  return buildMetadata({
+    locale,
+    path: routes.contact,
+    title: getDictionary(locale).nav.contact,
+    description: t(contact.intro, locale),
+    seo: contact.seo,
+  });
 }
 
 export default async function ContactPage({ params }: PageProps<"/[lang]/contact">) {
@@ -18,52 +25,51 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   const site = getSite();
   const dict = getDictionary(locale);
   const c = site.contact;
+  const tel = (n: string) => `tel:${n.replace(/\s/g, "")}`;
 
-  return (
-    <>
-      <Breadcrumbs
-        label={dict.breadcrumb}
-        items={[
-          { label: dict.nav.home, href: routes.home(locale) },
-          { label: t(contact.heading, locale), href: routes.contact(locale) },
-        ]}
-      />
-      <h1 className={styles.heading}>{t(contact.heading, locale)}</h1>
-      <p className={styles.intro}>{t(contact.intro, locale)}</p>
-      <dl className={styles.list} data-testid="contact-details">
-        <div>
-          <dt>{dict.contact.phone}</dt>
-          <dd>
-            <a href={`tel:${c.phone.replace(/\s/g, "")}`}>{c.phone}</a>
-          </dd>
-        </div>
-        {c.whatsapp && (
-          <div>
-            <dt>{dict.contact.whatsapp}</dt>
-            <dd>
+  const items: { label: string; value: React.ReactNode }[] = [
+    { label: dict.contact.phone, value: <a href={tel(c.phone)}>{c.phone}</a> },
+    ...(c.whatsapp
+      ? [
+          {
+            label: dict.contact.whatsapp,
+            value: (
               <a href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener noreferrer">
                 {c.phone}
               </a>
-            </dd>
-          </div>
-        )}
-        <div>
-          <dt>{dict.contact.email}</dt>
-          <dd>
-            <a href={`mailto:${c.email}`}>{c.email}</a>
-          </dd>
-        </div>
-        <div>
-          <dt>{dict.contact.address}</dt>
-          <dd>{t(c.address, locale)}</dd>
-        </div>
-        {c.hours && (
-          <div>
-            <dt>{dict.contact.hours}</dt>
-            <dd>{t(c.hours, locale)}</dd>
-          </div>
-        )}
-      </dl>
+            ),
+          },
+        ]
+      : []),
+    ...(c.fax ? [{ label: dict.contact.fax, value: c.fax }] : []),
+    { label: dict.contact.email, value: <a href={`mailto:${c.email}`}>{c.email}</a> },
+    { label: dict.contact.address, value: t(c.address, locale) },
+    ...(c.hours ? [{ label: dict.contact.hours, value: t(c.hours, locale) }] : []),
+  ];
+
+  return (
+    <>
+      <PageHero
+        eyebrow={contact.eyebrow && t(contact.eyebrow, locale)}
+        title={t(contact.heading, locale)}
+        titleMuted={contact.headingMuted && t(contact.headingMuted, locale)}
+        intro={t(contact.intro, locale)}
+        crumbLabel={dict.breadcrumb}
+        crumbs={[
+          { label: dict.nav.home, href: routes.home(locale) },
+          { label: dict.nav.contact, href: routes.contact(locale) },
+        ]}
+      />
+      <Section tone="soft">
+        <dl className={styles.grid} data-testid="contact-details">
+          {items.map((it) => (
+            <div key={it.label} className={styles.card}>
+              <dt>{it.label}</dt>
+              <dd>{it.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
     </>
   );
 }

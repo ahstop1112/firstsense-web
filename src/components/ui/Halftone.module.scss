@@ -1,0 +1,41 @@
+@use "styles" as *;
+
+.halftone {
+  position: absolute;
+  pointer-events: none;
+  @include halftone(9px, 1.7px);
+}
+
+// Big diagonal-slashed dot field on the right of the hero
+.hero {
+  inset: 0 0 0 38%;
+  opacity: 0.9;
+  mask-image:
+    linear-gradient(115deg, transparent 0 34%, #000 34% 52%, transparent 52% 55%, #000 55% 74%, transparent 74% 77%, #000 77%),
+    radial-gradient(ellipse 55% 60% at 60% 50%, #000 35%, transparent 75%);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+
+  @include down(md) {
+    inset: 0;
+    opacity: 0.35;
+  }
+}
+
+// Soft dot glow along the bottom of a dark panel
+.glow {
+  inset: 40% 10% 0;
+  opacity: 0.7;
+  mask-image: radial-gradient(ellipse 50% 70% at 50% 100%, #000 20%, transparent 70%);
+}
+
+// Faded patch on the right edge (inner page heroes)
+.corner {
+  inset: 0 0 0 55%;
+  opacity: 0.45;
+  mask-image: radial-gradient(ellipse 60% 80% at 80% 50%, #000 10%, transparent 70%);
+
+  @include down(md) {
+    display: none;
+  }
+}

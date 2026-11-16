@@ -23,11 +23,12 @@ export default defineConfig({
     {
       name: "desktop",
       testMatch: /e2e\/.*\.spec\.ts/,
+      testIgnore: /mobile-menu\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], launchOptions },
     },
     {
       name: "mobile",
-      testMatch: /e2e\/(navigation|i18n)\.spec\.ts/,
+      testMatch: /e2e\/(navigation|i18n|home|mobile-menu)\.spec\.ts/,
       use: { ...devices["Pixel 7"], launchOptions },
     },
   ],

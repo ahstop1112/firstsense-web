@@ -6,6 +6,10 @@ import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
 import styles from "./layout.module.scss";
+import "@fontsource/noto-sans-hk/400.css";
+import "@fontsource/noto-sans-hk/500.css";
+import "@fontsource/noto-sans-hk/700.css";
+import "@fontsource/jetbrains-mono/400.css";
 import "@/styles/globals.scss";
 
 export const dynamicParams = false;

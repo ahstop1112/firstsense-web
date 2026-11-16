@@ -1,8 +1,25 @@
 {
   "$schema": "../../schemas/page-contact.schema.json",
   "seo": {
-    "description": { "zh": "聯絡創視查詢印刷、活動製作及網站設計報價。", "en": "Contact Chuang Si Creative for print, event and website quotes." }
+    "description": {
+      "zh": "聯絡創視設計查詢印刷、活動製作及網站設計報價。",
+      "en": "Contact First Sense Design for print, event and website quotes."
+    }
   },
-  "heading": { "zh": "聯絡我們", "en": "Contact us" },
-  "intro": { "zh": "歡迎透過以下方式查詢報價。", "en": "Get in touch for a quote." }
+  "eyebrow": {
+    "zh": "聯絡我們",
+    "en": "Contact"
+  },
+  "heading": {
+    "zh": "有新項目？",
+    "en": "Got a project?"
+  },
+  "headingMuted": {
+    "zh": "一起傾傾。",
+    "en": "Let's talk."
+  },
+  "intro": {
+    "zh": "歡迎透過以下方式查詢報價。",
+    "en": "Get in touch for a quote."
+  }
 }

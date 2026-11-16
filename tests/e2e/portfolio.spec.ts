@@ -49,7 +49,7 @@ test.describe("project detail templates", () => {
       await page.goto(`/en/projects/${p.slug}`);
       const article = page.getByTestId(`template-${p.details.template}`);
       await expect(article).toBeVisible();
-      await expect(article.getByRole("heading", { level: 1 })).toHaveText(p.title.en);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(p.title.en);
 
       const d = p.details;
       if (d.template === "print") {

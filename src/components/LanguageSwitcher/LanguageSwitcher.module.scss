@@ -2,15 +2,24 @@
 
 .switcher {
   display: flex;
+  align-items: center;
   gap: space(2);
-  font-size: text(sm);
+  font-family: var(--font-mono);
+  font-size: text(xs);
+  letter-spacing: 0.1em;
 }
 .link {
   color: color(muted);
-}
-.link:hover {
-  color: color(fg);
+  &:hover {
+    color: color(accent);
+  }
 }
 .active {
+  color: color(fg);
   font-weight: 600;
+}
+.switcher > * + *::before {
+  content: "/";
+  margin-right: space(2);
+  color: color(border);
 }

@@ -1,0 +1,33 @@
+@use "styles" as *;
+
+.panel {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: space(5);
+  padding: space(9) space(5);
+  border: 1px solid color(dark-border);
+  border-radius: radius(lg);
+  background: color(dark-raised);
+  text-align: center;
+
+  > :not([aria-hidden]) {
+    position: relative;
+  }
+}
+
+.text {
+  margin: 0;
+  max-width: 34rem;
+  color: color(on-dark-muted);
+  font-size: text(sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: space(3);
+}

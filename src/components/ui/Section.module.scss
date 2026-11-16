@@ -1,0 +1,29 @@
+@use "styles" as *;
+
+.section {
+  position: relative;
+  padding-block: space(9);
+
+  @include down(md) {
+    padding-block: space(8);
+  }
+}
+
+.container {
+  @include container;
+  position: relative;
+}
+
+.white {
+  background: color(bg);
+}
+.soft {
+  background: color(surface-soft);
+}
+.grey {
+  background: color(surface);
+}
+.dark {
+  background: color(dark);
+  color: color(on-dark);
+}

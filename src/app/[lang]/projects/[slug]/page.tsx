@@ -4,10 +4,11 @@ import { getDictionary, htmlLang, t } from "@/i18n";
 import { assertLocale } from "@/lib/locale";
 import { routes } from "@/lib/routes";
 import { absoluteUrl, buildMetadata } from "@/lib/seo";
-import { Breadcrumbs } from "@/components/Breadcrumbs/Breadcrumbs";
+import { PageHero } from "@/components/PageHero/PageHero";
+import { Section } from "@/components/ui/Section";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
 import { ProjectTemplate } from "@/components/templates/ProjectTemplate";
-import { ProjectCard, ProjectGrid } from "@/components/ProjectCard/ProjectCard";
+import { ProjectCard, ProjectGrid, projectMeta } from "@/components/ProjectCard/ProjectCard";
 import styles from "./page.module.scss";
 
 export function generateStaticParams() {
@@ -48,9 +49,12 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
-      <Breadcrumbs
-        label={dict.breadcrumb}
-        items={[
+      <PageHero
+        eyebrow={projectMeta(project, locale)}
+        title={t(project.title, locale)}
+        intro={t(project.summary, locale)}
+        crumbLabel={dict.breadcrumb}
+        crumbs={[
           { label: dict.nav.home, href: routes.home(locale) },
           { label: t(category.title, locale), href: routes.category(locale, category.slug) },
           { label: t(subcategory.title, locale), href: routes.subcategory(locale, category.slug, subcategory.slug) },
@@ -58,17 +62,21 @@ export default async function ProjectPage({ params }: Props) {
         ]}
       />
 
-      <ProjectTemplate project={project} locale={locale} />
+      <Section tone="white">
+        <ProjectTemplate project={project} locale={locale} />
+      </Section>
 
       {related.length > 0 && (
-        <section className={styles.related} aria-labelledby="related-heading">
-          <h2 id="related-heading">{dict.project.related}</h2>
+        <Section tone="grey" labelledBy="related-heading">
+          <h2 id="related-heading" className={styles.relatedTitle}>
+            {dict.project.related}
+          </h2>
           <ProjectGrid>
             {related.map((p) => (
               <ProjectCard key={p.slug} project={p} locale={locale} />
             ))}
           </ProjectGrid>
-        </section>
+        </Section>
       )}
 
       <JsonLd

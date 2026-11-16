@@ -1,7 +1,7 @@
 @use "styles" as *;
 
+// Pages own their own bands/containers (full-bleed sections).
 .main {
-  @include container;
-  padding-block: space(6);
+  display: block;
   min-height: 60vh;
 }

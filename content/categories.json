@@ -5,35 +5,137 @@
       "slug": "printing",
       "template": "print",
       "order": 1,
-      "title": { "zh": "印刷品", "en": "Printing Materials" },
-      "description": { "zh": "由品牌標誌到宣傳單張及小冊子，設計與印刷一手包辦。", "en": "From logos to flyers and brochures — design and print under one roof." },
+      "title": {
+        "zh": "印刷品",
+        "en": "Printing Materials"
+      },
+      "description": {
+        "zh": "由品牌標誌到宣傳單張及小冊子，設計與印刷一手包辦。",
+        "en": "From logos to flyers and brochures — design and print under one roof."
+      },
       "subcategories": [
-        { "slug": "flyer", "title": { "zh": "宣傳單張", "en": "Flyers" }, "description": { "zh": "單張及海報設計印刷。", "en": "Flyer and poster design and printing." } },
-        { "slug": "logo", "title": { "zh": "標誌設計", "en": "Logo" }, "description": { "zh": "品牌標誌及識別設計。", "en": "Logo and brand identity design." } },
-        { "slug": "design", "title": { "zh": "平面設計", "en": "Graphic Design" }, "description": { "zh": "各類平面設計項目。", "en": "Graphic design for every format." } },
-        { "slug": "brochure", "title": { "zh": "小冊子", "en": "Brochures" }, "description": { "zh": "公司簡介、產品目錄及小冊子。", "en": "Company profiles, catalogues and brochures." } }
+        {
+          "slug": "flyer",
+          "title": {
+            "zh": "宣傳單張",
+            "en": "Flyers"
+          },
+          "description": {
+            "zh": "單張及海報設計印刷。",
+            "en": "Flyer and poster design and printing."
+          }
+        },
+        {
+          "slug": "logo",
+          "title": {
+            "zh": "標誌設計",
+            "en": "Logo"
+          },
+          "description": {
+            "zh": "品牌標誌及識別設計。",
+            "en": "Logo and brand identity design."
+          }
+        },
+        {
+          "slug": "design",
+          "title": {
+            "zh": "平面設計",
+            "en": "Graphic Design"
+          },
+          "description": {
+            "zh": "各類平面設計項目。",
+            "en": "Graphic design for every format."
+          }
+        },
+        {
+          "slug": "brochure",
+          "title": {
+            "zh": "小冊子",
+            "en": "Brochures"
+          },
+          "description": {
+            "zh": "公司簡介、產品目錄及小冊子。",
+            "en": "Company profiles, catalogues and brochures."
+          }
+        }
       ]
     },
     {
       "slug": "event-production",
       "template": "event",
       "order": 2,
-      "title": { "zh": "活動及製作", "en": "Event & Production" },
-      "description": { "zh": "活動佈置、展覽及產品製作。", "en": "Event setup, exhibitions and product production." },
+      "title": {
+        "zh": "活動及製作",
+        "en": "Event & Production"
+      },
+      "description": {
+        "zh": "活動佈置、展覽及產品製作。",
+        "en": "Event setup, exhibitions and product production."
+      },
       "subcategories": [
-        { "slug": "event", "title": { "zh": "活動", "en": "Events" }, "description": { "zh": "活動策劃、佈置及執行。", "en": "Event planning, setup and execution." } },
-        { "slug": "product", "title": { "zh": "產品製作", "en": "Products" }, "description": { "zh": "宣傳品及產品製作。", "en": "Promotional items and product production." } }
-      ]
+        {
+          "slug": "event",
+          "title": {
+            "zh": "活動",
+            "en": "Events"
+          },
+          "description": {
+            "zh": "活動策劃、佈置及執行。",
+            "en": "Event planning, setup and execution."
+          }
+        },
+        {
+          "slug": "product",
+          "title": {
+            "zh": "產品製作",
+            "en": "Products"
+          },
+          "description": {
+            "zh": "宣傳品及產品製作。",
+            "en": "Promotional items and product production."
+          }
+        }
+      ],
+      "badge": {
+        "zh": "熱門",
+        "en": "Popular"
+      }
     },
     {
       "slug": "online",
       "template": "online",
       "order": 3,
-      "title": { "zh": "數碼方案", "en": "Online" },
-      "description": { "zh": "eDM 及網站設計開發。", "en": "eDM and website design and development." },
+      "title": {
+        "zh": "網上",
+        "en": "Online"
+      },
+      "description": {
+        "zh": "eDM 及網站設計開發。",
+        "en": "eDM and website design and development."
+      },
       "subcategories": [
-        { "slug": "edm", "title": { "zh": "eDM", "en": "eDM" }, "description": { "zh": "電子直銷郵件設計。", "en": "Email marketing design." } },
-        { "slug": "website", "title": { "zh": "網站", "en": "Websites" }, "description": { "zh": "網站設計及開發。", "en": "Website design and development." } }
+        {
+          "slug": "edm",
+          "title": {
+            "zh": "eDM",
+            "en": "eDM"
+          },
+          "description": {
+            "zh": "電子直銷郵件設計。",
+            "en": "Email marketing design."
+          }
+        },
+        {
+          "slug": "website",
+          "title": {
+            "zh": "網站",
+            "en": "Websites"
+          },
+          "description": {
+            "zh": "網站設計及開發。",
+            "en": "Website design and development."
+          }
+        }
       ]
     }
   ]

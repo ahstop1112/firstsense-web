@@ -1,0 +1,58 @@
+@use "styles" as *;
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: space(5);
+  flex-wrap: wrap;
+  padding-bottom: space(6);
+  margin-bottom: space(6);
+  border-bottom: 1px solid color(border);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(1);
+}
+
+.tab {
+  padding: space(2) space(4);
+  border: 0;
+  border-radius: radius(sm);
+  background: transparent;
+  font-size: text(sm);
+  color: color(muted);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+
+  &:hover {
+    color: color(fg);
+  }
+  &[aria-pressed="true"] {
+    background: color(accent);
+    color: color(on-accent);
+  }
+}
+
+.grid {
+  display: grid;
+  gap: space(5);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  @include down(lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @include down(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+  margin-top: space(7);
+}

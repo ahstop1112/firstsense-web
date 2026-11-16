@@ -1,5 +1,6 @@
 import type { ProjectDetails } from "@/content";
 import { getDictionary, t, type Locale } from "@/i18n";
+import { Button } from "@/components/ui/Button";
 import styles from "./templates.module.scss";
 
 type Details = Extract<ProjectDetails, { template: "online" }>;
@@ -23,9 +24,9 @@ export function OnlineTemplate({ details, locale }: { details: Details; locale: 
         ))}
       </ul>
       {details.liveUrl && (
-        <a href={details.liveUrl} target="_blank" rel="noopener noreferrer" className={styles.button}>
+        <Button href={details.liveUrl} external icon="arrow-up-right" className={styles.button}>
           {dict.project.visitSite}
-        </a>
+        </Button>
       )}
     </section>
   );

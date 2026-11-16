@@ -1,23 +1,43 @@
-// Design tokens — single source. Replace values once the design is signed off.
-// SCSS maps feed both compile-time helpers (breakpoints) and runtime CSS custom properties.
+// Design tokens — "3a 紅黑灰白 · 深淺節奏". Single source; values are placeholders
+// read from a low-res mock and should be tuned against the hi-res design.
 
 $colors: (
+  // Light surfaces
   bg: #ffffff,
+  surface: #ececea, // grey section band
+  surface-soft: #f7f7f6, // off-white section band
+  // Ink
   fg: #111111,
-  muted: #666666,
-  border: #e5e5e5,
-  accent: #111111,
+  muted: #6b6b6b,
+  heading-muted: #8c8c8c, // second half of two-tone headings
+  border: #e4e4e2,
+  // Dark surfaces
+  dark: #0c0c0c,
+  dark-raised: #171717,
+  dark-border: #2a2a2a,
+  on-dark: #f4f4f4,
+  on-dark-muted: #9b9b9b,
+  // Brand
+  accent: #d7262b,
+  accent-hover: #b81f24,
+  accent-soft: #fbe7e7,
+  accent-tint: rgba(215, 38, 43, 0.14), // eyebrow pill on dark
+  on-accent: #ffffff,
 );
 
-$font-sans: "Helvetica Neue", Arial, "PingFang HK", "Noto Sans HK", "Microsoft JhengHei", sans-serif;
+$font-sans: "Noto Sans HK", "PingFang HK", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+$font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
 $font-sizes: (
+  xs: 0.75rem,
   sm: 0.875rem,
   base: 1rem,
   lg: 1.125rem,
+  xl: 1.25rem,
   2xl: 1.5rem,
-  3xl: 2rem,
-  4xl: clamp(2rem, 5vw, 3.5rem),
+  3xl: clamp(1.75rem, 3.2vw, 2.25rem),
+  4xl: clamp(2rem, 4.5vw, 3rem),
+  5xl: clamp(2.5rem, 6vw, 4.25rem),
 );
 
 $spaces: (
@@ -27,7 +47,16 @@ $spaces: (
   4: 1rem,
   5: 1.5rem,
   6: 2rem,
+  7: 3rem,
   8: 4rem,
+  9: 6rem,
+);
+
+$radii: (
+  sm: 4px,
+  md: 8px,
+  lg: 16px,
+  pill: 999px,
 );
 
 $breakpoints: (
@@ -38,3 +67,4 @@ $breakpoints: (
 );
 
 $container: 75rem;
+$header-height: 4.5rem;

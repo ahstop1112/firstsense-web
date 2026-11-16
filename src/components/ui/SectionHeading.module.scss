@@ -1,0 +1,65 @@
+@use "styles" as *;
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: space(4);
+}
+.start {
+  align-items: flex-start;
+  text-align: start;
+}
+.center {
+  align-items: center;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+  margin: 0;
+  padding: space(1) space(3);
+  border-radius: radius(pill);
+  background: color(accent-soft);
+  color: color(accent);
+  font-size: text(xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+
+  &::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  [data-tone="dark"] & {
+    background: color(accent-tint);
+  }
+}
+
+.title {
+  margin: 0;
+  font-weight: 700;
+}
+.md {
+  font-size: text(3xl);
+}
+.lg {
+  font-size: text(4xl);
+}
+.xl {
+  font-size: text(5xl);
+  line-height: 1.15;
+}
+
+.muted {
+  color: color(heading-muted);
+  font-weight: 500;
+
+  [data-tone="dark"] & {
+    color: color(on-dark-muted);
+  }
+}

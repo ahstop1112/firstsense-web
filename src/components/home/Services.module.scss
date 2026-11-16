@@ -1,0 +1,107 @@
+@use "styles" as *;
+
+.list {
+  @include list-reset;
+  margin-top: space(7);
+  border-top: 1px solid color(border);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 4rem minmax(12rem, 1fr) 2fr auto;
+  align-items: center;
+  gap: space(5);
+  padding: space(6) space(3);
+  border-bottom: 1px solid color(border);
+  transition: background 0.2s;
+
+  &[data-highlight] {
+    background: linear-gradient(180deg, color(accent-soft), transparent);
+    border-top: 1px solid color(accent);
+    margin-top: -1px;
+  }
+  &:hover .arrow {
+    color: color(accent);
+    transform: translateX(3px);
+  }
+
+  @include down(md) {
+    grid-template-columns: 2.5rem 1fr;
+    gap: space(3) space(4);
+
+    .chips {
+      grid-column: 2;
+    }
+    .arrow {
+      display: none;
+    }
+  }
+}
+
+.index {
+  align-self: start;
+  padding-top: space(1);
+  font-family: var(--font-mono);
+  font-size: text(xs);
+  color: color(accent);
+}
+
+.name {
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: space(3);
+    margin: 0;
+    font-size: text(xl);
+  }
+  h3 a:hover {
+    color: color(accent);
+  }
+  p {
+    margin: space(1) 0 0;
+    color: color(muted);
+    @include mono-label;
+    font-size: 0.6875rem;
+  }
+}
+
+.badge {
+  padding: 2px space(2);
+  border: 1px solid color(accent);
+  border-radius: 2px;
+  color: color(accent);
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.chips {
+  @include list-reset;
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2);
+
+  a {
+    display: inline-block;
+    padding: space(1) space(3);
+    border: 1px solid color(border);
+    border-radius: radius(pill);
+    background: color(bg);
+    font-size: text(xs);
+    color: color(muted);
+    transition:
+      border-color 0.15s,
+      color 0.15s;
+
+    &:hover {
+      border-color: color(accent);
+      color: color(accent);
+    }
+  }
+}
+
+.arrow {
+  color: color(muted);
+  transition:
+    transform 0.2s,
+    color 0.2s;
+}

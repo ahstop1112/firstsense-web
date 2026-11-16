@@ -1,29 +1,30 @@
 import { expect, test } from "@playwright/test";
-import { content } from "./helpers";
+import { content, twoTone } from "./helpers";
 
 test.describe("navigation", () => {
   test("header links reach every fixed page", async ({ page, isMobile }) => {
     await page.goto("/en");
     const nav = page.getByRole("navigation", { name: "Menu" });
+    const { about, contact } = content.pages;
 
     for (const [name, path, h1] of [
       ["Portfolio", "/en/portfolio", "Portfolio"],
-      ["About us", "/en/about", content.pages.about.heading.en],
-      ["Contact us", "/en/contact", content.pages.contact.heading.en],
+      ["About us", "/en/about", twoTone(about.heading.en, about.headingMuted?.en)],
+      ["Contact us", "/en/contact", twoTone(contact.heading.en, contact.headingMuted?.en)],
     ] as const) {
-      const link = nav.getByRole("link", { name, exact: true });
-      if (isMobile) await link.scrollIntoViewIfNeeded();
-      await link.click();
+      if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
+      await nav.getByRole("link", { name, exact: true }).click();
       await expect(page).toHaveURL(new RegExp(`${path}$`));
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(h1);
     }
   });
 
-  test("every category appears in the main nav", async ({ page }) => {
+  test("every category appears in the main nav (Services dropdown)", async ({ page }) => {
     await page.goto("/zh");
-    const nav = page.getByRole("navigation", { name: "選單" });
+    const nav = page.getByRole("navigation", { name: "選單", includeHidden: true });
     for (const c of content.categories) {
-      await expect(nav.getByRole("link", { name: c.title.zh, exact: true })).toHaveAttribute("href", `/zh/portfolio/${c.slug}`);
+      // Links live in the collapsed dropdown — present in the HTML for crawlers, hidden until opened.
+      await expect(nav.getByRole("link", { name: c.title.zh, exact: true, includeHidden: true })).toHaveAttribute("href", `/zh/portfolio/${c.slug}`);
     }
   });
 
@@ -33,7 +34,7 @@ test.describe("navigation", () => {
     const s = c.subcategories[0]!;
     await page.goto("/en");
     const nav = page.getByRole("navigation", { name: "Menu" });
-    await nav.getByRole("link", { name: c.title.en, exact: true }).hover();
+    await nav.getByText("Services", { exact: true }).hover();
     await nav.getByRole("link", { name: s.title.en, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`/en/portfolio/${c.slug}/${s.slug}$`));
   });

@@ -1,5 +1,6 @@
 import type { ProjectDetails } from "@/content";
 import { getDictionary, htmlLang, t, type Locale } from "@/i18n";
+import { Button } from "@/components/ui/Button";
 import styles from "./templates.module.scss";
 
 type Details = Extract<ProjectDetails, { template: "event" }>;
@@ -34,9 +35,9 @@ export function EventTemplate({ details, locale }: { details: Details; locale: L
         </>
       )}
       {details.videoUrl && (
-        <a href={details.videoUrl} target="_blank" rel="noopener noreferrer" className={styles.button}>
+        <Button href={details.videoUrl} external icon="arrow-up-right" className={styles.button}>
           {dict.project.watchVideo}
-        </a>
+        </Button>
       )}
     </section>
   );

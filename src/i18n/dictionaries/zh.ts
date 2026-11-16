@@ -3,7 +3,9 @@ import type { Dictionary } from "./en";
 const zh = {
   nav: {
     home: "首頁",
-    services: "服務",
+    services: "服務範圍",
+    openMenu: "開啟選單",
+    closeMenu: "關閉選單",
     portfolio: "作品集",
     about: "關於我們",
     contact: "聯絡我們",
@@ -35,15 +37,27 @@ const zh = {
     gallery: "相集",
     related: "同類作品",
   },
+  home: {
+    latestWork: "最新作品",
+    stats: "數字一覽",
+    workFilter: "按類別篩選作品",
+    prevTestimonial: "上一則評價",
+    nextTestimonial: "下一則評價",
+    goToTestimonial: (n: number) => `顯示第 ${n} 則評價`,
+  },
   contact: {
     phone: "電話",
+    fax: "傳真",
     whatsapp: "WhatsApp",
     email: "電郵",
     address: "地址",
     hours: "辦公時間",
   },
   footer: {
-    rights: (year: number, name: string) => `© ${year} ${name} 版權所有`,
+    services: "服務",
+    company: "公司",
+    contact: "聯絡",
+    rights: (year: number, name: string) => `© ${year} ${name}`,
   },
   notFound: {
     heading: "找不到頁面",

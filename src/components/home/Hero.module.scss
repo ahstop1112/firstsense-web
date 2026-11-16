@@ -1,0 +1,165 @@
+@use "styles" as *;
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: color(dark);
+  color: color(on-dark);
+}
+
+.inner {
+  @include container;
+  position: relative;
+  min-height: min(44rem, calc(100svh - var(--header-height) - 4.5rem));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: space(8);
+  padding-block: space(9) space(6);
+}
+
+.copy {
+  max-width: 34rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: space(5);
+}
+
+.eyebrow {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+  color: color(on-dark-muted);
+  @include mono-label;
+
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: color(accent);
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: text(5xl);
+  line-height: 1.2;
+}
+
+.muted {
+  color: color(on-dark-muted);
+  font-weight: 500;
+}
+
+.text {
+  margin: 0;
+  max-width: 28rem;
+  color: color(on-dark-muted);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: space(5);
+  margin-top: space(2);
+}
+
+.footerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: space(5);
+  flex-wrap: wrap;
+}
+
+.quick {
+  @include list-reset;
+  display: flex;
+  gap: space(3);
+  font-size: text(xs);
+  color: color(on-dark-muted);
+
+  li + li::before {
+    content: "·";
+    margin-right: space(3);
+  }
+  a:hover {
+    color: color(on-dark);
+  }
+}
+
+.latest {
+  display: flex;
+  align-items: center;
+  gap: space(3);
+  padding: space(2) space(4) space(2) space(2);
+  background: color-mix(in srgb, color(dark-raised) 85%, transparent);
+  border: 1px solid color(dark-border);
+  border-radius: radius(sm);
+  backdrop-filter: blur(6px);
+  max-width: 22rem;
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: color(accent);
+  }
+}
+
+.latestImg {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.latestLabel {
+  display: block;
+  color: color(on-dark-muted);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.latestTitle {
+  display: block;
+  font-size: text(sm);
+  line-height: 1.4;
+}
+
+.clients {
+  position: relative;
+  border-top: 1px solid color(dark-border);
+}
+
+.clientsInner {
+  @include container;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: space(5);
+  flex-wrap: wrap;
+  padding-block: space(5);
+  font-size: text(sm);
+
+  p {
+    margin: 0;
+  }
+  ul {
+    @include list-reset;
+    display: flex;
+    gap: space(7);
+    color: color(on-dark-muted);
+    @include mono-label;
+    letter-spacing: 0.08em;
+  }
+
+  @include down(md) {
+    ul {
+      gap: space(5);
+    }
+  }
+}

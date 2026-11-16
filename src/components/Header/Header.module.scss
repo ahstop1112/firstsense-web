@@ -3,77 +3,259 @@
 .header {
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 50;
   background: color(bg);
   border-bottom: 1px solid color(border);
 }
+
 .inner {
   @include container;
-  padding-block: space(3);
+  height: var(--header-height);
   display: flex;
   align-items: center;
-  gap: space(4);
+  gap: space(5);
 }
+
 .brand {
   display: inline-flex;
   flex-shrink: 0;
+  margin-right: auto;
+
+  img {
+    height: 40px;
+    width: auto;
+  }
 }
-.nav {
-  flex: 1;
+
+.skip {
+  @include visually-hidden;
+
+  &:focus {
+    position: fixed;
+    top: space(2);
+    left: space(2);
+    width: auto;
+    height: auto;
+    margin: 0;
+    clip: auto;
+    z-index: 100;
+    padding: space(2) space(4);
+    background: color(fg);
+    color: color(bg);
+  }
 }
+
+/* ---------- desktop ---------- */
+.toggle {
+  display: none;
+}
+
 .menu {
-  display: flex;
-  flex-wrap: wrap;
-  gap: space(4);
   @include list-reset;
+  display: flex;
+  align-items: center;
+  gap: space(6);
+  font-size: text(sm);
 }
+
 .item {
   position: relative;
+
+  > a,
+  > .subTrigger {
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+    padding-block: space(2);
+    color: color(muted);
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  > a:hover,
+  > .subTrigger:hover {
+    color: color(fg);
+  }
 }
+
+.cta {
+  padding: space(2) space(4) !important;
+  border-radius: radius(sm);
+  background: color(accent);
+  color: color(on-accent) !important;
+
+  &:hover {
+    background: color(accent-hover);
+  }
+}
+
 .submenu {
-  display: none;
+  @include list-reset;
   position: absolute;
-  top: 100%;
-  left: 0;
-  min-width: 10rem;
-  margin: 0;
-  padding: space(2) 0;
-  list-style: none;
+  top: calc(100% + space(3));
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  grid-auto-flow: column;
+  gap: space(6);
+  padding: space(5) space(6);
   background: color(bg);
   border: 1px solid color(border);
-}
-.submenu a {
-  display: block;
-  padding: space(1) space(3);
-}
-.item:hover > .submenu,
-.item:focus-within > .submenu {
-  display: block;
-}
-.skip {
-  position: absolute;
-  left: -9999px;
-}
-.skip:focus {
-  left: space(2);
-  top: space(2);
-  padding: space(2);
-  background: color(fg);
-  color: color(bg);
-}
-@include down(md) {
-  .inner {
-    flex-wrap: wrap;
+  border-radius: radius(md);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.15s,
+    visibility 0.15s;
+
+  // Hover bridge so the menu doesn't close crossing the gap
+  &::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * space(3)) 0 auto;
+    height: space(3);
   }
-  .nav {
+
+  ul {
+    @include list-reset;
+    display: grid;
+    gap: space(2);
+    margin-top: space(3);
+  }
+  a {
+    color: color(muted);
+    white-space: nowrap;
+    &:hover {
+      color: color(accent);
+    }
+  }
+}
+
+.subHeading {
+  color: color(fg) !important;
+  font-weight: 700;
+}
+
+.hasSub:hover > .submenu,
+.hasSub:focus-within > .submenu {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* ---------- mobile / tablet ---------- */
+@include down(lg) {
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
     order: 3;
-    flex-basis: 100%;
-    overflow-x: auto;
+    background: none;
+    border: 0;
+    cursor: pointer;
   }
+
+  .bars,
+  .bars::before,
+  .bars::after {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: color(fg);
+    transition:
+      transform 0.2s,
+      background 0.2s;
+  }
+  .bars {
+    position: relative;
+    transform-origin: center;
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      transform-origin: center;
+    }
+    &::before {
+      top: -6px;
+    }
+    &::after {
+      top: 6px;
+    }
+  }
+  .toggle[aria-expanded="true"] .bars {
+    background: transparent;
+    &::before {
+      transform: translateY(6px) rotate(45deg);
+    }
+    &::after {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+  }
+
+  .nav {
+    position: fixed;
+    inset: var(--header-height) 0 0;
+    overflow-y: auto;
+    padding: space(5) space(4) space(8);
+    background: color(bg);
+    border-top: 1px solid color(border);
+    display: none;
+
+    &[data-open] {
+      display: block;
+    }
+  }
+
   .menu {
-    flex-wrap: nowrap;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    font-size: text(lg);
   }
+
+  .item {
+    border-bottom: 1px solid color(border);
+
+    > a,
+    > .subTrigger {
+      width: 100%;
+      padding-block: space(4);
+      color: color(fg);
+    }
+    > .subTrigger svg {
+      display: none;
+    }
+    &:last-child {
+      border: 0;
+      padding-top: space(5);
+    }
+  }
+
+  .cta {
+    justify-content: center;
+  }
+
   .submenu {
-    display: none !important;
+    position: static;
+    translate: none;
+    visibility: visible;
+    opacity: 1;
+    display: grid;
+    grid-auto-flow: row;
+    gap: space(4);
+    padding: 0 0 space(4);
+    border: 0;
+    box-shadow: none;
+    font-size: text(base);
+
+    &::before {
+      display: none;
+    }
+    ul {
+      grid-template-columns: repeat(2, 1fr);
+      margin-top: space(2);
+    }
   }
 }

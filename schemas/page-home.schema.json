@@ -54,7 +54,7 @@
     "hero": {
       "type": "object",
       "properties": {
-        "heading": {
+        "eyebrow": {
           "type": "object",
           "properties": {
             "zh": {
@@ -73,7 +73,7 @@
           "additionalProperties": false,
           "description": "Text in every supported locale"
         },
-        "subheading": {
+        "title": {
           "type": "object",
           "properties": {
             "zh": {
@@ -92,7 +92,7 @@
           "additionalProperties": false,
           "description": "Text in every supported locale"
         },
-        "cta": {
+        "titleMuted": {
           "type": "object",
           "properties": {
             "zh": {
@@ -111,15 +111,29 @@
           "additionalProperties": false,
           "description": "Text in every supported locale"
         },
-        "image": {
+        "text": {
           "type": "object",
           "properties": {
-            "src": {
+            "zh": {
               "type": "string",
-              "pattern": "^\\/images\\/.+\\.(jpe?g|png|webp|avif|svg)$",
-              "description": "Path relative to /public, e.g. /images/projects/foo/cover.jpg"
+              "minLength": 1
             },
-            "alt": {
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false,
+          "description": "Text in every supported locale"
+        },
+        "primaryCta": {
+          "type": "object",
+          "properties": {
+            "label": {
               "type": "object",
               "properties": {
                 "zh": {
@@ -136,78 +150,942 @@
                 "en"
               ],
               "additionalProperties": false,
-              "description": "Alt text — required for accessibility and SEO"
+              "description": "Text in every supported locale"
             },
-            "width": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 9007199254740991
-            },
-            "height": {
-              "type": "integer",
-              "exclusiveMinimum": 0,
-              "maximum": 9007199254740991
+            "href": {
+              "type": "string",
+              "enum": [
+                "home",
+                "portfolio",
+                "about",
+                "contact"
+              ]
             }
           },
           "required": [
-            "src",
-            "alt",
-            "width",
-            "height"
+            "label",
+            "href"
+          ],
+          "additionalProperties": false
+        },
+        "secondaryCta": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "object",
+              "properties": {
+                "zh": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "en": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "zh",
+                "en"
+              ],
+              "additionalProperties": false,
+              "description": "Text in every supported locale"
+            },
+            "href": {
+              "type": "string",
+              "enum": [
+                "home",
+                "portfolio",
+                "about",
+                "contact"
+              ]
+            }
+          },
+          "required": [
+            "label",
+            "href"
+          ],
+          "additionalProperties": false
+        },
+        "showLatestWork": {
+          "default": true,
+          "description": "Floating card linking to the newest project",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "eyebrow",
+        "title",
+        "text",
+        "primaryCta"
+      ],
+      "additionalProperties": false
+    },
+    "clients": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false,
+          "description": "Text in every supported locale"
+        },
+        "names": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "zh": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "zh",
+              "en"
+            ],
+            "additionalProperties": false,
+            "description": "Text in every supported locale"
+          }
+        }
+      },
+      "required": [
+        "text",
+        "names"
+      ],
+      "additionalProperties": false
+    },
+    "intro": {
+      "type": "object",
+      "properties": {
+        "eyebrow": {
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false,
+          "description": "Text in every supported locale"
+        },
+        "title": {
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false,
+          "description": "Text in every supported locale"
+        },
+        "titleMuted": {
+          "description": "Rendered after the title in a muted colour",
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false
+        },
+        "lead": {
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false,
+          "description": "Text in every supported locale"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false,
+          "description": "Text in every supported locale"
+        },
+        "facts": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "object",
+                "properties": {
+                  "zh": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "zh",
+                  "en"
+                ],
+                "additionalProperties": false,
+                "description": "Text in every supported locale"
+              },
+              "value": {
+                "type": "object",
+                "properties": {
+                  "zh": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "zh",
+                  "en"
+                ],
+                "additionalProperties": false,
+                "description": "Text in every supported locale"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "link": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "object",
+              "properties": {
+                "zh": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "en": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "zh",
+                "en"
+              ],
+              "additionalProperties": false,
+              "description": "Text in every supported locale"
+            },
+            "href": {
+              "type": "string",
+              "enum": [
+                "home",
+                "portfolio",
+                "about",
+                "contact"
+              ]
+            }
+          },
+          "required": [
+            "label",
+            "href"
           ],
           "additionalProperties": false
         }
       },
       "required": [
-        "heading",
-        "subheading",
-        "cta"
+        "title",
+        "lead",
+        "body"
       ],
       "additionalProperties": false
     },
-    "servicesHeading": {
+    "work": {
       "type": "object",
       "properties": {
-        "zh": {
-          "type": "string",
-          "minLength": 1
+        "eyebrow": {
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false,
+          "description": "Text in every supported locale"
         },
-        "en": {
-          "type": "string",
-          "minLength": 1
+        "title": {
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false,
+          "description": "Text in every supported locale"
+        },
+        "titleMuted": {
+          "description": "Rendered after the title in a muted colour",
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false
+        },
+        "limit": {
+          "default": 9,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 24
+        },
+        "viewAll": {
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false,
+          "description": "Text in every supported locale"
         }
       },
       "required": [
-        "zh",
-        "en"
+        "title",
+        "viewAll"
       ],
-      "additionalProperties": false,
-      "description": "Text in every supported locale"
+      "additionalProperties": false
     },
-    "featuredHeading": {
+    "services": {
       "type": "object",
       "properties": {
-        "zh": {
-          "type": "string",
-          "minLength": 1
+        "eyebrow": {
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false,
+          "description": "Text in every supported locale"
         },
-        "en": {
-          "type": "string",
-          "minLength": 1
+        "title": {
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false,
+          "description": "Text in every supported locale"
+        },
+        "titleMuted": {
+          "description": "Rendered after the title in a muted colour",
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
-        "zh",
-        "en"
+        "title"
       ],
-      "additionalProperties": false,
-      "description": "Text in every supported locale"
+      "additionalProperties": false
+    },
+    "process": {
+      "type": "object",
+      "properties": {
+        "eyebrow": {
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false,
+          "description": "Text in every supported locale"
+        },
+        "title": {
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false,
+          "description": "Text in every supported locale"
+        },
+        "titleMuted": {
+          "description": "Rendered after the title in a muted colour",
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false
+        },
+        "steps": {
+          "minItems": 2,
+          "maxItems": 6,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "object",
+                "properties": {
+                  "zh": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "zh",
+                  "en"
+                ],
+                "additionalProperties": false,
+                "description": "Text in every supported locale"
+              },
+              "text": {
+                "type": "object",
+                "properties": {
+                  "zh": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "zh",
+                  "en"
+                ],
+                "additionalProperties": false,
+                "description": "Text in every supported locale"
+              }
+            },
+            "required": [
+              "title",
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "title",
+        "steps"
+      ],
+      "additionalProperties": false
+    },
+    "stats": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "minItems": 1,
+          "maxItems": 4,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "object",
+                "properties": {
+                  "zh": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "zh",
+                  "en"
+                ],
+                "additionalProperties": false,
+                "description": "Text in every supported locale"
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Display value, e.g. \"30\""
+              },
+              "suffix": {
+                "default": "+",
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "testimonials": {
+      "type": "object",
+      "properties": {
+        "eyebrow": {
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false,
+          "description": "Text in every supported locale"
+        },
+        "title": {
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false,
+          "description": "Text in every supported locale"
+        },
+        "titleMuted": {
+          "description": "Rendered after the title in a muted colour",
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false
+        },
+        "items": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "quote": {
+                "type": "object",
+                "properties": {
+                  "zh": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "zh",
+                  "en"
+                ],
+                "additionalProperties": false,
+                "description": "Text in every supported locale"
+              },
+              "name": {
+                "type": "object",
+                "properties": {
+                  "zh": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "zh",
+                  "en"
+                ],
+                "additionalProperties": false,
+                "description": "Text in every supported locale"
+              },
+              "org": {
+                "type": "object",
+                "properties": {
+                  "zh": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "zh",
+                  "en"
+                ],
+                "additionalProperties": false,
+                "description": "Text in every supported locale"
+              }
+            },
+            "required": [
+              "quote",
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "cta": {
+      "type": "object",
+      "properties": {
+        "eyebrow": {
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false,
+          "description": "Text in every supported locale"
+        },
+        "title": {
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false,
+          "description": "Text in every supported locale"
+        },
+        "titleMuted": {
+          "description": "Rendered after the title in a muted colour",
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false
+        },
+        "text": {
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false,
+          "description": "Text in every supported locale"
+        },
+        "button": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "object",
+              "properties": {
+                "zh": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "en": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "zh",
+                "en"
+              ],
+              "additionalProperties": false,
+              "description": "Text in every supported locale"
+            },
+            "href": {
+              "type": "string",
+              "enum": [
+                "home",
+                "portfolio",
+                "about",
+                "contact"
+              ]
+            }
+          },
+          "required": [
+            "label",
+            "href"
+          ],
+          "additionalProperties": false
+        },
+        "phoneLabel": {
+          "description": "e.g. \"致電\" — phone number is taken from site.json",
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "title",
+        "text",
+        "button"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
     "hero",
-    "servicesHeading",
-    "featuredHeading"
+    "intro",
+    "work",
+    "services",
+    "cta"
   ],
   "additionalProperties": false
 }

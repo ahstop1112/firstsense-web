@@ -1,10 +1,313 @@
 {
   "$schema": "../../schemas/page-home.schema.json",
   "hero": {
-    "heading": { "zh": "將創意化為看得見的成果", "en": "Turning ideas into things you can see" },
-    "subheading": { "zh": "印刷、活動製作及數碼設計，一站式完成。", "en": "Print, events and digital — all in one place." },
-    "cta": { "zh": "瀏覽作品", "en": "See our work" }
+    "eyebrow": {
+      "zh": "創視設計 FIRST SENSE · 香港 · SINCE 1995",
+      "en": "FIRST SENSE DESIGN · HONG KONG · SINCE 1995"
+    },
+    "title": {
+      "zh": "創意無界，",
+      "en": "Boundless ideas,"
+    },
+    "titleMuted": {
+      "zh": "視野無限。",
+      "en": "limitless vision."
+    },
+    "text": {
+      "zh": "從平面設計、印刷製作到多元創意方案，以專業連繫品牌與社會。",
+      "en": "From graphic design and print to creative campaigns — connecting brands and communities with craft."
+    },
+    "primaryCta": {
+      "label": {
+        "zh": "查看作品",
+        "en": "View our work"
+      },
+      "href": "portfolio"
+    },
+    "secondaryCta": {
+      "label": {
+        "zh": "了解更多",
+        "en": "Learn more"
+      },
+      "href": "about"
+    },
+    "showLatestWork": true
   },
-  "servicesHeading": { "zh": "我們的服務", "en": "What we do" },
-  "featuredHeading": { "zh": "精選作品", "en": "Featured work" }
+  "clients": {
+    "text": {
+      "zh": "服務客戶包括政府部門、非牟利機構、工商企業以至國際品牌",
+      "en": "Trusted by government departments, NGOs, businesses and international brands"
+    },
+    "names": [
+      {
+        "zh": "客戶 A",
+        "en": "Client A"
+      },
+      {
+        "zh": "HKT",
+        "en": "HKT"
+      },
+      {
+        "zh": "PCCW",
+        "en": "PCCW"
+      },
+      {
+        "zh": "客戶 D",
+        "en": "Client D"
+      }
+    ]
+  },
+  "intro": {
+    "eyebrow": {
+      "zh": "關於我們",
+      "en": "About us"
+    },
+    "title": {
+      "zh": "以設計",
+      "en": "Design that"
+    },
+    "titleMuted": {
+      "zh": "成就所長。",
+      "en": "brings out the best."
+    },
+    "lead": {
+      "zh": "創視設計是香港傷殘青年協會以社會企業模式營運的設計及印刷公司。自 1995 年以來，我們以誠懇和專業的態度，為客戶提供平面設計及印刷服務。（示範文字，待核對）",
+      "en": "First Sense Design is a design and print studio run as a social enterprise. Since 1995 we have delivered graphic design and printing with sincerity and professionalism. (Sample copy — TBC)"
+    },
+    "body": {
+      "zh": "我們的客戶來自政府部門、非牟利機構、工商企業以至國際品牌。由構思、設計到印刷製作一手包辦，為客戶提供完整而可靠的方案。（示範文字）",
+      "en": "Our clients range from government departments and NGOs to businesses and international brands. We take every project from concept and design through to production. (Sample copy)"
+    },
+    "facts": [
+      {
+        "label": {
+          "zh": "成立",
+          "en": "Founded"
+        },
+        "value": {
+          "zh": "1995",
+          "en": "1995"
+        }
+      },
+      {
+        "label": {
+          "zh": "營運",
+          "en": "Operated by"
+        },
+        "value": {
+          "zh": "香港傷殘青年協會社會企業（待核對）",
+          "en": "HKFHY social enterprise (TBC)"
+        }
+      }
+    ],
+    "link": {
+      "label": {
+        "zh": "了解更多",
+        "en": "Learn more"
+      },
+      "href": "about"
+    }
+  },
+  "work": {
+    "eyebrow": {
+      "zh": "精選作品",
+      "en": "Selected work"
+    },
+    "title": {
+      "zh": "真實項目，",
+      "en": "Real projects,"
+    },
+    "titleMuted": {
+      "zh": "由構思到成品。",
+      "en": "from idea to finished piece."
+    },
+    "limit": 9,
+    "viewAll": {
+      "zh": "查看全部作品",
+      "en": "View all work"
+    }
+  },
+  "services": {
+    "eyebrow": {
+      "zh": "服務範圍",
+      "en": "Services"
+    },
+    "title": {
+      "zh": "三大服務，",
+      "en": "Three services,"
+    },
+    "titleMuted": {
+      "zh": "一站完成。",
+      "en": "one team."
+    }
+  },
+  "process": {
+    "eyebrow": {
+      "zh": "合作流程",
+      "en": "How we work"
+    },
+    "title": {
+      "zh": "由構思到交付。",
+      "en": "From brief to delivery."
+    },
+    "steps": [
+      {
+        "title": {
+          "zh": "了解需要",
+          "en": "Brief"
+        },
+        "text": {
+          "zh": "告訴我們目標、對象、數量及期望日期。",
+          "en": "Tell us your goals, audience, quantities and timeline."
+        }
+      },
+      {
+        "title": {
+          "zh": "報價",
+          "en": "Quote"
+        },
+        "text": {
+          "zh": "按需要提供清晰報價。",
+          "en": "A clear quote based on your needs."
+        }
+      },
+      {
+        "title": {
+          "zh": "設計",
+          "en": "Design"
+        },
+        "text": {
+          "zh": "提交初稿及修改，直至確認定稿。",
+          "en": "Drafts and revisions until sign-off."
+        }
+      },
+      {
+        "title": {
+          "zh": "製作",
+          "en": "Production"
+        },
+        "text": {
+          "zh": "印刷、製作或開發，內部嚴格把關。",
+          "en": "Print, build or develop — with in-house QC."
+        }
+      },
+      {
+        "title": {
+          "zh": "交付",
+          "en": "Delivery"
+        },
+        "text": {
+          "zh": "準時送貨、上線或安裝。",
+          "en": "On-time delivery, launch or installation."
+        }
+      }
+    ]
+  },
+  "stats": {
+    "items": [
+      {
+        "label": {
+          "zh": "年經驗 · SINCE 1995",
+          "en": "Years · since 1995"
+        },
+        "value": "30",
+        "suffix": "+"
+      },
+      {
+        "label": {
+          "zh": "完成項目",
+          "en": "Projects delivered"
+        },
+        "value": "000",
+        "suffix": "+"
+      },
+      {
+        "label": {
+          "zh": "服務客戶",
+          "en": "Clients served"
+        },
+        "value": "000",
+        "suffix": "+"
+      }
+    ]
+  },
+  "testimonials": {
+    "eyebrow": {
+      "zh": "客戶評價",
+      "en": "Testimonials"
+    },
+    "items": [
+      {
+        "quote": {
+          "zh": "（客戶評價示例）請替換為客戶對年報或小冊子項目的評價。",
+          "en": "(Sample testimonial) Replace with a client quote about an annual report or brochure project."
+        },
+        "name": {
+          "zh": "客戶姓名",
+          "en": "Client name"
+        },
+        "org": {
+          "zh": "機構部門",
+          "en": "Organisation"
+        }
+      },
+      {
+        "quote": {
+          "zh": "（客戶評價示例）請替換為客戶對活動製作項目的評價。",
+          "en": "(Sample testimonial) Replace with a client quote about an event production project."
+        },
+        "name": {
+          "zh": "客戶姓名",
+          "en": "Client name"
+        },
+        "org": {
+          "zh": "機構部門",
+          "en": "Organisation"
+        }
+      },
+      {
+        "quote": {
+          "zh": "（客戶評價示例）請替換為客戶對網站或 eDM 項目的評價。",
+          "en": "(Sample testimonial) Replace with a client quote about a website or eDM project."
+        },
+        "name": {
+          "zh": "客戶姓名",
+          "en": "Client name"
+        },
+        "org": {
+          "zh": "機構部門",
+          "en": "Organisation"
+        }
+      }
+    ]
+  },
+  "cta": {
+    "eyebrow": {
+      "zh": "有新項目？",
+      "en": "New project?"
+    },
+    "title": {
+      "zh": "有新項目？",
+      "en": "Got a project?"
+    },
+    "titleMuted": {
+      "zh": "一起傾傾。",
+      "en": "Let's talk."
+    },
+    "text": {
+      "zh": "無論是印刷品、活動製作還是網上項目，我們都樂意為你提供建議及報價。",
+      "en": "Print, events or online — we're happy to advise and quote."
+    },
+    "button": {
+      "label": {
+        "zh": "聯絡我們",
+        "en": "Contact us"
+      },
+      "href": "contact"
+    },
+    "phoneLabel": {
+      "zh": "致電",
+      "en": "Call"
+    }
+  }
 }

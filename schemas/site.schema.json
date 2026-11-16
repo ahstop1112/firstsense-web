@@ -45,6 +45,25 @@
       "additionalProperties": false,
       "description": "Text in every supported locale"
     },
+    "blurb": {
+      "type": "object",
+      "properties": {
+        "zh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "zh",
+        "en"
+      ],
+      "additionalProperties": false,
+      "description": "Short company description shown in the footer"
+    },
     "url": {
       "type": "string",
       "format": "uri",
@@ -198,6 +217,10 @@
           "type": "string",
           "minLength": 1
         },
+        "fax": {
+          "type": "string",
+          "minLength": 1
+        },
         "whatsapp": {
           "type": "string",
           "pattern": "^\\d{8,15}$"
@@ -286,6 +309,7 @@
   "required": [
     "name",
     "tagline",
+    "blurb",
     "url",
     "logo",
     "defaultSeo",

@@ -57,6 +57,7 @@ export const SiteSchema = z
     $schema: SchemaRef,
     name: LocalizedString,
     tagline: LocalizedString,
+    blurb: LocalizedString.describe("Short company description shown in the footer"),
     url: z.url().describe("Production origin, no trailing slash"),
     logo: ImageAsset,
     defaultSeo: z
@@ -69,6 +70,7 @@ export const SiteSchema = z
     contact: z
       .object({
         phone: z.string().min(1),
+        fax: z.string().min(1).optional(),
         whatsapp: z.string().regex(/^\d{8,15}$/, "digits only, with country code").optional(),
         email: z.email(),
         address: LocalizedString,
@@ -112,6 +114,7 @@ export const CategorySchema = z
     order: z.number().int().nonnegative(),
     title: LocalizedString,
     description: LocalizedString,
+    badge: LocalizedString.optional().describe("Small tag shown next to the title in the services list"),
     cover: ImageAsset.optional(),
     seo: SeoOverride.optional(),
     subcategories: z.array(SubcategorySchema).min(1),
@@ -207,20 +210,88 @@ export const ProjectSchema = z
 /* Fixed pages                                                         */
 /* ------------------------------------------------------------------ */
 
+/** Section heading: optional eyebrow pill + title with an optional muted tail ("以設計" + "成就所長。"). */
+export const SectionHeadingSchema = z
+  .object({
+    eyebrow: LocalizedString.optional(),
+    title: LocalizedString,
+    titleMuted: LocalizedString.optional().describe("Rendered after the title in a muted colour"),
+  })
+  .strict();
+
+/** Internal link target — resolved per locale via src/lib/routes.ts. */
+export const InternalLink = z.enum(["home", "portfolio", "about", "contact"]);
+
+const Cta = z.object({ label: LocalizedString, href: InternalLink }).strict();
+
 export const HomePageSchema = z
   .object({
     $schema: SchemaRef,
     seo: SeoOverride.optional(),
     hero: z
       .object({
-        heading: LocalizedString,
-        subheading: LocalizedString,
-        cta: LocalizedString,
-        image: ImageAsset.optional(),
+        eyebrow: LocalizedString,
+        title: LocalizedString,
+        titleMuted: LocalizedString.optional(),
+        text: LocalizedString,
+        primaryCta: Cta,
+        secondaryCta: Cta.optional(),
+        showLatestWork: z.boolean().default(true).describe("Floating card linking to the newest project"),
       })
       .strict(),
-    servicesHeading: LocalizedString,
-    featuredHeading: LocalizedString,
+    clients: z
+      .object({
+        text: LocalizedString,
+        names: z.array(LocalizedString).min(1),
+      })
+      .strict()
+      .optional(),
+    intro: SectionHeadingSchema.extend({
+      lead: LocalizedString,
+      body: LocalizedString,
+      facts: z.array(z.object({ label: LocalizedString, value: LocalizedString }).strict()).default([]),
+      link: Cta.optional(),
+    }).strict(),
+    work: SectionHeadingSchema.extend({
+      limit: z.number().int().min(1).max(24).default(9),
+      viewAll: LocalizedString,
+    }).strict(),
+    services: SectionHeadingSchema,
+    process: SectionHeadingSchema.extend({
+      steps: z.array(z.object({ title: LocalizedString, text: LocalizedString }).strict()).min(2).max(6),
+    })
+      .strict()
+      .optional(),
+    stats: z
+      .object({
+        items: z
+          .array(
+            z
+              .object({
+                label: LocalizedString,
+                value: z.string().min(1).describe('Display value, e.g. "30"'),
+                suffix: z.string().default("+"),
+              })
+              .strict(),
+          )
+          .min(1)
+          .max(4),
+      })
+      .strict()
+      .optional(),
+    testimonials: SectionHeadingSchema.partial({ title: true })
+      .extend({
+        items: z
+          .array(z.object({ quote: LocalizedString, name: LocalizedString, org: LocalizedString.optional() }).strict())
+          .min(1),
+      })
+      .strict()
+      .optional(),
+    cta: SectionHeadingSchema.extend({
+      text: LocalizedString,
+      button: Cta,
+      phoneLabel: LocalizedString.optional().describe('e.g. "致電" — phone number is taken from site.json'),
+    }).strict(),
   })
   .strict();
 
@@ -228,7 +299,9 @@ export const AboutPageSchema = z
   .object({
     $schema: SchemaRef,
     seo: SeoOverride.optional(),
+    eyebrow: LocalizedString.optional(),
     heading: LocalizedString,
+    headingMuted: LocalizedString.optional(),
     intro: z.array(LocalizedString).min(1),
     values: z
       .array(z.object({ title: LocalizedString, text: LocalizedString }).strict())
@@ -241,7 +314,9 @@ export const ContactPageSchema = z
   .object({
     $schema: SchemaRef,
     seo: SeoOverride.optional(),
+    eyebrow: LocalizedString.optional(),
     heading: LocalizedString,
+    headingMuted: LocalizedString.optional(),
     intro: LocalizedString,
   })
   .strict();
@@ -260,6 +335,8 @@ export type Subcategory = z.infer<typeof SubcategorySchema>;
 export type Project = z.infer<typeof ProjectSchema>;
 export type ProjectDetails = z.infer<typeof ProjectDetails>;
 export type HomePage = z.infer<typeof HomePageSchema>;
+export type SectionHeading = z.infer<typeof SectionHeadingSchema>;
+export type InternalLink = z.infer<typeof InternalLink>;
 export type AboutPage = z.infer<typeof AboutPageSchema>;
 export type ContactPage = z.infer<typeof ContactPageSchema>;
 

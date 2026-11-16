@@ -1,0 +1,95 @@
+@use "styles" as *;
+
+.section {
+  overflow: hidden;
+
+  // faint red glow bottom-left, as in the mock
+  &::before {
+    content: "";
+    position: absolute;
+    inset: auto auto -30% -10%;
+    width: 50%;
+    height: 80%;
+    background: radial-gradient(circle, color(accent-tint), transparent 70%);
+    pointer-events: none;
+  }
+}
+
+.steps {
+  @include list-reset;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+  gap: space(5);
+  margin-top: space(8);
+
+  // connecting line through the markers
+  &::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, color(accent), color(dark-border));
+  }
+
+  @include down(md) {
+    grid-template-columns: 1fr;
+    gap: space(6);
+    padding-left: space(6);
+
+    &::before {
+      top: 0;
+      bottom: 0;
+      left: 6px;
+      right: auto;
+      width: 1px;
+      height: auto;
+      background: linear-gradient(180deg, color(accent), color(dark-border));
+    }
+  }
+}
+
+.step {
+  position: relative;
+
+  h3 {
+    margin: space(2) 0;
+    font-size: text(lg);
+  }
+  p {
+    margin: 0;
+    font-size: text(sm);
+    color: color(on-dark-muted);
+  }
+
+  @include down(md) {
+    .marker {
+      position: absolute;
+      left: calc(-1 * space(6));
+      top: 0;
+    }
+  }
+}
+
+.marker {
+  display: block;
+  width: 13px;
+  height: 13px;
+  margin-bottom: space(5);
+  border: 1px solid color(accent);
+  border-radius: 50%;
+  background: color(dark);
+  box-shadow: inset 0 0 0 3px color(dark), inset 0 0 0 6px color(accent);
+
+  @include down(md) {
+    margin: 0;
+  }
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-size: text(xs);
+  color: color(accent);
+}

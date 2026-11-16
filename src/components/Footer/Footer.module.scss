@@ -1,40 +1,86 @@
 @use "styles" as *;
 
 .footer {
-  margin-top: space(8);
+  background: color(bg);
   border-top: 1px solid color(border);
   font-size: text(sm);
 }
+
 .inner {
   @include container;
-  padding-block: space(6);
   display: grid;
-  gap: space(4);
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: space(6);
+  grid-template-columns: 1.6fr repeat(3, 1fr);
+  padding-block: space(8) space(7);
+
+  @include down(lg) {
+    grid-template-columns: 1fr 1fr;
+  }
+  @include down(sm) {
+    grid-template-columns: 1fr;
+  }
 }
-.name {
-  font-weight: 600;
-  margin: 0;
-}
-.muted {
-  color: color(muted);
-  margin: space(1) 0 0;
-}
-.contact {
+
+.brand {
   display: flex;
   flex-direction: column;
-  gap: space(1);
-  font-style: normal;
+  gap: space(4);
+  max-width: 22rem;
+
+  img {
+    align-self: flex-start;
+    height: 48px;
+    width: auto;
+  }
+  p {
+    margin: 0;
+    color: color(muted);
+  }
+
+  @include down(lg) {
+    grid-column: 1 / -1;
+  }
 }
-.social {
-  @include list-reset;
+
+.col {
+  h2 {
+    margin: 0 0 space(4);
+    font-size: text(sm);
+    font-weight: 500;
+    color: color(accent);
+  }
+  ul {
+    @include list-reset;
+    display: grid;
+    gap: space(2);
+  }
+  a {
+    color: color(muted);
+    &:hover {
+      color: color(fg);
+    }
+  }
+  address {
+    display: grid;
+    gap: space(2);
+    font-style: normal;
+    color: color(muted);
+  }
+}
+
+.bottom {
+  @include container;
   display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: space(3);
-  text-transform: capitalize;
-}
-.rights {
-  text-align: center;
+  padding-block: space(5);
   color: color(muted);
-  padding: space(3);
-  margin: 0;
+  // Hairline aligned to the content edge, not the padding box
+  background: linear-gradient(color(border), color(border)) top / calc(100% - 2 * #{space(4)}) 1px no-repeat;
+
+  p {
+    margin: 0;
+    @include mono-label;
+  }
 }

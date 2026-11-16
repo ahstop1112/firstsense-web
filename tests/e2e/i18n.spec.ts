@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { content, locales } from "./helpers";
+import { content, locales, twoTone } from "./helpers";
 
 test.describe("locale routing", () => {
   test("/ redirects to Chinese when there is no language preference", async ({ request }) => {
@@ -55,7 +55,8 @@ test.describe("locale routing", () => {
 
     test(`home hero renders ${locale} content`, async ({ page }) => {
       await page.goto(`/${locale}`);
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(content.pages.home.hero.heading[locale]);
+      const { title, titleMuted } = content.pages.home.hero;
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(twoTone(title[locale], titleMuted?.[locale]));
     });
   }
 });

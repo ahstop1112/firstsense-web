@@ -1,26 +1,68 @@
 {
   "$schema": "../schemas/site.schema.json",
-  "name": { "zh": "創視", "en": "Chuang Si Creative" },
-  "tagline": { "zh": "印刷 · 活動製作 · 數碼方案", "en": "Print · Events & Production · Digital" },
+  "name": {
+    "zh": "創視設計",
+    "en": "First Sense Design"
+  },
+  "tagline": {
+    "zh": "設計 · 印刷 · 活動製作 · 數碼方案",
+    "en": "Design · Print · Events · Digital"
+  },
+  "blurb": {
+    "zh": "香港傷殘青年協會轄下社會企業，自 1995 年起提供設計及印刷服務。（待核對）",
+    "en": "A social enterprise of the Hong Kong Federation of Handicapped Youth, providing design and print services since 1995. (TBC)"
+  },
   "url": "https://www.example.com",
-  "logo": { "src": "/images/logo.svg", "alt": { "zh": "創視標誌", "en": "Chuang Si Creative logo" }, "width": 160, "height": 48 },
-  "defaultSeo": {
-    "title": { "zh": "創視｜香港印刷、活動製作及數碼設計", "en": "Chuang Si Creative | Print, Events & Digital Design in Hong Kong" },
-    "description": {
-      "zh": "創視提供一站式印刷品設計、活動及產品製作、eDM 與網站設計服務。",
-      "en": "One-stop print design, event and product production, eDM and website design in Hong Kong."
+  "logo": {
+    "src": "/images/logo.svg",
+    "alt": {
+      "zh": "創視設計標誌",
+      "en": "First Sense Design logo"
     },
-    "ogImage": { "src": "/images/og-default.svg", "alt": { "zh": "創視", "en": "Chuang Si Creative" }, "width": 1200, "height": 630 }
+    "width": 160,
+    "height": 48
+  },
+  "defaultSeo": {
+    "title": {
+      "zh": "創視設計 First Sense｜香港設計、印刷及活動製作",
+      "en": "First Sense Design | Design, Print & Event Production in Hong Kong"
+    },
+    "description": {
+      "zh": "創視設計提供平面設計、印刷、活動及產品製作、eDM 與網站設計，一站式完成。",
+      "en": "Graphic design, printing, event and product production, eDM and websites — all in one place."
+    },
+    "ogImage": {
+      "src": "/images/og-default.svg",
+      "alt": {
+        "zh": "創視設計",
+        "en": "First Sense Design"
+      },
+      "width": 1200,
+      "height": 630
+    }
   },
   "contact": {
-    "phone": "+852 0000 0000",
-    "whatsapp": "85200000000",
+    "phone": "+852 2338 8736",
+    "whatsapp": "85223388736",
     "email": "hello@example.com",
-    "address": { "zh": "香港九龍（地址待定）", "en": "Kowloon, Hong Kong (TBC)" },
-    "hours": { "zh": "星期一至五 上午10時至下午7時", "en": "Mon–Fri, 10am–7pm" }
+    "address": {
+      "zh": "香港九龍（地址待定）",
+      "en": "Kowloon, Hong Kong (TBC)"
+    },
+    "hours": {
+      "zh": "星期一至五 上午10時至下午7時",
+      "en": "Mon–Fri, 10am–7pm"
+    },
+    "fax": "+852 2794 3341"
   },
   "social": [
-    { "platform": "instagram", "url": "https://www.instagram.com/" },
-    { "platform": "facebook", "url": "https://www.facebook.com/" }
+    {
+      "platform": "instagram",
+      "url": "https://www.instagram.com/"
+    },
+    {
+      "platform": "facebook",
+      "url": "https://www.facebook.com/"
+    }
   ]
 }

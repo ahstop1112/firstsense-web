@@ -45,9 +45,27 @@
   border: 0;
 }
 
-@mixin button-solid {
-  display: inline-block;
-  padding: var(--space-2) var(--space-4);
-  background: var(--color-fg);
-  color: var(--color-bg);
+// Small letter-spaced mono label ("PRINTING MATERIALS", "© 2026 FIRST SENSE DESIGN")
+@mixin mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+// Red halftone dot field. Pair with a mask to fade it out.
+@mixin halftone($size: 9px, $dot: 1.6px, $color: var(--color-accent)) {
+  background-image: radial-gradient(circle, #{$color} $dot, transparent calc(#{$dot} + 0.6px));
+  background-size: $size $size;
+}
+
+@mixin focus-ring {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
 }

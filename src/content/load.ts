@@ -117,7 +117,6 @@ export function loadContent({ rootDir = process.cwd(), checkAssets = true }: Loa
     const images: [string, ImageAsset][] = [];
     if (site) images.push(["site.json", site.logo], ["site.json", site.defaultSeo.ogImage]);
     categories.forEach((c) => c.cover && images.push(["categories.json", c.cover]));
-    if (home?.hero.image) images.push(["pages/home.json", home.hero.image]);
     if (about?.image) images.push(["pages/about.json", about.image]);
     projects.forEach((p) => {
       images.push([`projects/${p.slug}.json`, p.cover]);

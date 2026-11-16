@@ -11,6 +11,11 @@
   @each $name, $value in tokens.$spaces {
     --space-#{$name}: #{$value};
   }
+  @each $name, $value in tokens.$radii {
+    --radius-#{$name}: #{$value};
+  }
   --font-sans: #{tokens.$font-sans};
+  --font-mono: #{tokens.$font-mono};
+  --header-height: #{tokens.$header-height};
   --container: #{tokens.$container};
 }

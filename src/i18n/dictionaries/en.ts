@@ -7,6 +7,8 @@ const en = {
   nav: {
     home: "Home",
     services: "Services",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
     portfolio: "Portfolio",
     about: "About us",
     contact: "Contact us",
@@ -38,15 +40,27 @@ const en = {
     gallery: "Gallery",
     related: "More in this category",
   },
+  home: {
+    latestWork: "Latest work",
+    stats: "In numbers",
+    workFilter: "Filter projects by category",
+    prevTestimonial: "Previous testimonial",
+    nextTestimonial: "Next testimonial",
+    goToTestimonial: (n: number) => `Show testimonial ${n}`,
+  },
   contact: {
     phone: "Phone",
+    fax: "Fax",
     whatsapp: "WhatsApp",
     email: "Email",
     address: "Address",
     hours: "Hours",
   },
   footer: {
-    rights: (year: number, name: string) => `© ${year} ${name}. All rights reserved.`,
+    services: "Services",
+    company: "Company",
+    contact: "Contact",
+    rights: (year: number, name: string) => `© ${year} ${name}`,
   },
   notFound: {
     heading: "Page not found",

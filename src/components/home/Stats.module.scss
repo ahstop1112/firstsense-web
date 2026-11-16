@@ -1,0 +1,49 @@
+@use "styles" as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: space(5);
+  margin: 0;
+
+  @include down(md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Corner brackets drawn with 8 gradients
+.cell {
+  --c: #{color(border)};
+  --l: 14px;
+  padding: space(6);
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) 1px,
+    linear-gradient(var(--c), var(--c)) top left / 1px var(--l),
+    linear-gradient(var(--c), var(--c)) top right / var(--l) 1px,
+    linear-gradient(var(--c), var(--c)) top right / 1px var(--l),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) 1px,
+    linear-gradient(var(--c), var(--c)) bottom left / 1px var(--l),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) 1px,
+    linear-gradient(var(--c), var(--c)) bottom right / 1px var(--l);
+  background-repeat: no-repeat;
+
+  dt {
+    color: color(muted);
+    @include mono-label;
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+  }
+  dd {
+    margin: space(2) 0 0;
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1;
+    font-family: "Helvetica Neue", Arial, var(--font-sans);
+  }
+}
+
+.suffix {
+  color: color(accent);
+  font-size: 0.5em;
+  vertical-align: super;
+}

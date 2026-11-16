@@ -70,6 +70,25 @@
             "additionalProperties": false,
             "description": "Text in every supported locale"
           },
+          "badge": {
+            "description": "Small tag shown next to the title in the services list",
+            "type": "object",
+            "properties": {
+              "zh": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "zh",
+              "en"
+            ],
+            "additionalProperties": false
+          },
           "cover": {
             "type": "object",
             "properties": {

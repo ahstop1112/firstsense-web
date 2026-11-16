@@ -79,8 +79,12 @@ test.describe("SEO head", () => {
   test("all images have alt text", async ({ page }) => {
     for (const path of ["/en", "/en/portfolio", `/en/projects/${content.projects[0]!.slug}`]) {
       await page.goto(path);
-      const missing = await page.locator("img:not([alt]), img[alt='']").count();
-      expect(missing, `images without alt on ${path}`).toBe(0);
+      expect(await page.locator("img:not([alt])").count(), `images without alt on ${path}`).toBe(0);
+      // Empty alt is only allowed for decorative images inside a link that has its own text.
+      const badDecorative = await page.locator("img[alt='']").evaluateAll(
+        (imgs) => imgs.filter((img) => !(img.closest("a")?.textContent ?? "").trim()).length,
+      );
+      expect(badDecorative, `decorative images without link text on ${path}`).toBe(0);
     }
   });
 

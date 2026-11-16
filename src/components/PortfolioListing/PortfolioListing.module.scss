@@ -1,40 +1,72 @@
 @use "styles" as *;
 
-.header h1 {
-  margin: 0 0 space(2);
-  font-size: text(3xl);
-}
-.intro {
-  color: color(muted);
-  margin: 0;
-}
 .filters {
-  margin: space(5) 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: space(3) space(5);
+  margin-bottom: space(6);
+  padding-bottom: space(5);
+  border-bottom: 1px solid color(border);
 }
-.filters ul {
-  list-style: none;
+
+.tabs,
+.sub {
+  @include list-reset;
   display: flex;
   flex-wrap: wrap;
-  gap: space(2);
-  margin: 0;
-  padding: 0;
+  gap: space(1);
 }
-.filters a {
+
+.tabs a {
   display: inline-block;
-  padding: space(1) space(3);
-  border: 1px solid color(border);
-}
-.filters a[aria-current="page"],
-.filters a[data-active] {
-  background: color(fg);
-  color: color(bg);
-  border-color: color(fg);
-}
-.sub {
-  margin-top: space(2) !important;
+  padding: space(2) space(4);
+  border-radius: radius(sm);
   font-size: text(sm);
-}
-.count {
   color: color(muted);
-  font-size: text(sm);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+
+  &:hover {
+    color: color(fg);
+  }
+  &[aria-current="page"],
+  &[data-active] {
+    background: color(accent);
+    color: color(on-accent);
+  }
+}
+
+.sub {
+  grid-column: 1 / -1;
+  gap: space(2);
+
+  a {
+    display: inline-block;
+    padding: space(1) space(3);
+    border: 1px solid color(border);
+    border-radius: radius(pill);
+    background: color(bg);
+    font-size: text(xs);
+    color: color(muted);
+
+    &:hover,
+    &[aria-current="page"] {
+      border-color: color(accent);
+      color: color(accent);
+    }
+  }
+}
+
+.count {
+  grid-row: 1;
+  grid-column: 2;
+  margin: 0;
+  color: color(muted);
+  @include mono-label;
+}
+
+.empty {
+  color: color(muted);
 }

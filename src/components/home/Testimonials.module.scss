@@ -1,0 +1,115 @@
+@use "styles" as *;
+
+.carousel {
+  position: relative;
+  max-width: 52rem;
+  margin: space(5) auto 0;
+  padding-inline: space(8);
+
+  @include down(md) {
+    padding-inline: 0;
+  }
+}
+
+.track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: space(4);
+  text-align: center;
+
+  blockquote {
+    margin: 0;
+    font-size: text(xl);
+    line-height: 1.7;
+  }
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: space(1);
+    font-size: text(sm);
+  }
+}
+
+.mark {
+  color: color(accent);
+}
+
+.name {
+  color: color(accent);
+  font-weight: 500;
+}
+
+.org {
+  color: color(muted);
+  font-size: text(xs);
+}
+
+.nav {
+  position: absolute;
+  top: 40%;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid color(border);
+  border-radius: 50%;
+  background: color(bg);
+  cursor: pointer;
+  transition: border-color 0.15s;
+
+  &:hover {
+    border-color: color(fg);
+  }
+
+  @include down(md) {
+    display: none;
+  }
+}
+.prev {
+  left: 0;
+}
+.next {
+  right: 0;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: space(2);
+  margin-top: space(6);
+}
+
+.dot {
+  width: 6px;
+  height: 3px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: color(heading-muted);
+  opacity: 0.45;
+  cursor: pointer;
+  transition:
+    width 0.2s,
+    background 0.2s;
+
+  &[aria-current] {
+    width: 20px;
+    background: color(accent);
+    opacity: 1;
+  }
+}

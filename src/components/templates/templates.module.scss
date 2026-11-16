@@ -3,87 +3,114 @@
 .project {
   display: flex;
   flex-direction: column;
-  gap: space(5);
+  gap: space(7);
 }
-.header {
-  display: flex;
-  flex-direction: column;
-  gap: space(2);
-}
-.title {
-  font-size: text(3xl);
-  margin: 0;
-}
-.summary {
-  font-size: text(lg);
-  color: color(muted);
-  margin: 0;
-}
-.meta {
-  display: flex;
-  gap: space(5);
-  margin: 0;
-  font-size: text(sm);
-}
-.meta dt,
-.specs dt {
-  color: color(muted);
-}
-.meta dd,
-.specs dd {
-  margin: 0;
-}
+
 .cover {
-  width: 100%;
-  height: auto;
+  overflow: hidden;
+  border-radius: radius(sm);
+  background: color(surface);
+
+  img {
+    width: 100%;
+    height: auto;
+    max-height: 42rem;
+    object-fit: cover;
+  }
 }
+
 .layout {
   display: grid;
-  gap: space(6);
   grid-template-columns: 2fr 1fr;
+  gap: space(8);
+
+  @include down(lg) {
+    grid-template-columns: 1fr;
+    gap: space(6);
+  }
 }
-.body p {
-  margin: 0 0 space(3);
+
+.body {
+  font-size: text(lg);
+  line-height: 1.9;
+
+  p {
+    margin: 0 0 space(4);
+  }
 }
+
 .aside {
-  border-left: 1px solid color(border);
-  padding-left: space(4);
+  align-self: start;
+  padding: space(5);
+  background: color(surface-soft);
+  border-top: 2px solid color(accent);
+  border-radius: 0 0 radius(sm) radius(sm);
 }
+
 .asideHeading {
-  font-size: text(base);
-  margin: space(4) 0 space(2);
+  margin: space(5) 0 space(3);
+  @include mono-label;
+  color: color(accent);
 }
-.asideHeading:first-child {
-  margin-top: 0;
-}
+
 .specs {
   display: grid;
-  gap: space(3);
+  gap: 0;
   margin: 0;
+  font-size: text(sm);
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: space(4);
+    padding-block: space(3);
+    border-bottom: 1px solid color(border);
+  }
+  dt {
+    color: color(muted);
+  }
+  dd {
+    margin: 0;
+    text-align: end;
+    font-weight: 500;
+  }
 }
+
 .list {
   margin: 0;
   padding-left: space(4);
+  font-size: text(sm);
+
+  li::marker {
+    color: color(accent);
+  }
+  li + li {
+    margin-top: space(1);
+  }
 }
+
 .button {
-  @include button-solid;
-  margin-top: space(4);
+  margin-top: space(5);
 }
+
+.gallerySection {
+  border-top: 1px solid color(border);
+  padding-top: space(7);
+}
+
+.sectionTitle {
+  margin: 0 0 space(5);
+  font-size: text(2xl);
+}
+
 .gallery {
   display: grid;
-  gap: space(3);
+  gap: space(4);
   grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
-}
-.gallery img {
-  width: 100%;
-  height: auto;
-}
-@include down(md) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
-  .aside {
-    border-left: 0;
-    padding-left: 0;
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: radius(sm);
   }
 }
