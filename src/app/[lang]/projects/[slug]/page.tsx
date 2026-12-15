@@ -8,7 +8,8 @@ import { PageHero } from "@/components/PageHero/PageHero";
 import { Section } from "@/components/ui/Section";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
 import { ProjectTemplate } from "@/components/templates/ProjectTemplate";
-import { ProjectCard, ProjectGrid, projectMeta } from "@/components/ProjectCard/ProjectCard";
+import { ProjectCard, ProjectGrid } from "@/components/ProjectCard/ProjectCard";
+import { projectMeta } from "@/components/PortfolioListing/projectMeta";
 import styles from "./page.module.scss";
 
 export function generateStaticParams() {
@@ -73,7 +74,7 @@ export default async function ProjectPage({ params }: Props) {
           </h2>
           <ProjectGrid>
             {related.map((p) => (
-              <ProjectCard key={p.slug} project={p} locale={locale} />
+              <ProjectCard key={p.slug} project={p} locale={locale} meta={projectMeta(p, locale)} />
             ))}
           </ProjectGrid>
         </Section>

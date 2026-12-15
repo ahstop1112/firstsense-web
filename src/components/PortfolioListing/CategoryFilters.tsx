@@ -38,7 +38,14 @@ export function CategoryFilters({
     // navigate normally. Otherwise, toggle the client-side filter.
     if (!activeSubcategory) {
       e.preventDefault();
-      setSelectedSubcategory(selectedSubcategory === subcategorySlug ? null : subcategorySlug);
+      const newSelection = selectedSubcategory === subcategorySlug ? null : subcategorySlug;
+      setSelectedSubcategory(newSelection);
+      // Notify FilteredProjects of the change
+      window.dispatchEvent(
+        new CustomEvent("portfolio-filter-change-from-nav", {
+          detail: { selectedSubcategory: newSelection },
+        })
+      );
     }
   };
 

@@ -7,6 +7,8 @@ import { PageHero } from "@/components/PageHero/PageHero";
 import { Section } from "@/components/ui/Section";
 import { ProjectCard, ProjectGrid } from "@/components/ProjectCard/ProjectCard";
 import { CategoryFilters } from "./CategoryFilters";
+import { FilteredProjects } from "./FilteredProjects";
+import { projectMeta } from "./projectMeta";
 import styles from "./PortfolioListing.module.scss";
 
 interface Props {
@@ -15,16 +17,38 @@ interface Props {
   heading: string;
   intro: string;
   projects: Project[];
+  projectMetas?: Record<string, string>;
   crumbs: Crumb[];
   activeCategory?: string;
   activeSubcategory?: string;
 }
 
 /** Shared by /portfolio, /portfolio/[category], /portfolio/[category]/[subcategory]. */
-export function PortfolioListing({ locale, eyebrow, heading, intro, projects, crumbs, activeCategory, activeSubcategory }: Props) {
+export function PortfolioListing({
+  locale,
+  eyebrow,
+  heading,
+  intro,
+  projects,
+  projectMetas: providedMetas,
+  crumbs,
+  activeCategory,
+  activeSubcategory,
+}: Props) {
   const dict = getDictionary(locale);
   const categories = getCategories();
   const current = categories.find((c) => c.slug === activeCategory);
+
+  // Compute project metas if not provided
+  const projectMetas =
+    providedMetas ||
+    projects.reduce(
+      (acc, p) => {
+        acc[p.slug] = projectMeta(p, locale);
+        return acc;
+      },
+      {} as Record<string, string>
+    );
 
   return (
     <>
@@ -45,15 +69,14 @@ export function PortfolioListing({ locale, eyebrow, heading, intro, projects, cr
           </p>
         </div>
 
-        {projects.length ? (
-          <ProjectGrid>
-            {projects.map((p) => (
-              <ProjectCard key={p.slug} project={p} locale={locale} headingLevel={2} />
-            ))}
-          </ProjectGrid>
-        ) : (
-          <p className={styles.empty}>{dict.portfolio.empty}</p>
-        )}
+        <FilteredProjects
+          locale={locale}
+          projects={projects}
+          projectMetas={projectMetas}
+          activeCategory={activeCategory}
+          activeSubcategory={activeSubcategory}
+          emptyMessage={dict.portfolio.empty}
+        />
       </Section>
     </>
   );

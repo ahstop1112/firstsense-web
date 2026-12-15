@@ -39,7 +39,7 @@ export default async function SubcategoryPage({ params }: Props) {
       locale={locale}
       heading={t(subcategory.title, locale)}
       intro={t(subcategory.description, locale)}
-      projects={getProjectsBy({ category: c, subcategory: s })}
+      projects={getProjectsBy({ category: c })}
       activeCategory={c}
       activeSubcategory={s}
       crumbs={[
