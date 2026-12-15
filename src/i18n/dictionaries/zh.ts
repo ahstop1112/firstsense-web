@@ -15,7 +15,7 @@ const zh = {
   },
   portfolio: {
     heading: "作品集",
-    intro: "印刷、活動製作及數碼項目精選。",
+    intro: "平面設計、展覽及活動製作及數位設計項目精選。",
     all: "全部",
     viewProject: "查看項目",
     viewAll: "查看全部",
@@ -36,6 +36,10 @@ const zh = {
     visitSite: "瀏覽網站",
     gallery: "相集",
     related: "同類作品",
+    previousImage: "上一張圖像",
+    nextImage: "下一張圖像",
+    fullscreenImage: "全屏檢視",
+    tbc: "[待補]",
   },
   home: {
     latestWork: "最新作品",
@@ -44,6 +48,8 @@ const zh = {
     prevTestimonial: "上一則評價",
     nextTestimonial: "下一則評價",
     goToTestimonial: (n: number) => `顯示第 ${n} 則評價`,
+    readMore: "顯示全文",
+    readLess: "收起",
   },
   contact: {
     phone: "電話",

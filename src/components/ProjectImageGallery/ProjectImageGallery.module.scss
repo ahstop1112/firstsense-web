@@ -1,0 +1,422 @@
+@use "styles" as *;
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: space(4);
+  border-top: 1px solid color(border);
+  padding-top: space(7);
+
+  @include down(lg) {
+    gap: space(3);
+    padding-top: space(6);
+  }
+}
+
+.mainContainer {
+  position: relative;
+  overflow: hidden;
+  border-radius: radius(sm);
+  background: color(surface);
+  cursor: pointer;
+  transition: transform 0.2s;
+
+  &:hover {
+    transform: scale(1.01);
+
+    @include reduced-motion {
+      transform: none;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid color(accent);
+    outline-offset: 2px;
+  }
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: color(surface);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+.mainImage {
+  transition: opacity 0.3s;
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.fullscreenOverlay {
+  position: absolute;
+  top: space(4);
+  right: space(4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: space(8);
+  height: space(8);
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: radius(sm);
+  color: white;
+  opacity: 0;
+  transition: opacity 0.2s;
+
+  .mainContainer:hover & {
+    opacity: 1;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: space(5);
+  padding: space(3) 0;
+
+  @include down(lg) {
+    gap: space(4);
+  }
+
+  @include down(sm) {
+    gap: space(3);
+  }
+}
+
+.navButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: space(8);
+  height: space(8);
+  padding: 0;
+  border: 1px solid color(border);
+  border-radius: radius(sm);
+  background: color(bg);
+  color: color(fg);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+
+  &:hover {
+    border-color: color(accent);
+    color: color(accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid color(accent);
+    outline-offset: 2px;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.counter {
+  font-size: text(sm);
+  color: color(muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 60px;
+  text-align: center;
+  @include mono-label;
+}
+
+.thumbnailsContainer {
+  display: flex;
+  gap: space(2);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: space(1);
+  -webkit-overflow-scrolling: touch;
+
+  /* Hide scrollbar */
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @include down(lg) {
+    gap: space(1);
+  }
+
+  @include down(sm) {
+    display: none;
+  }
+}
+
+.thumbnail {
+  flex-shrink: 0;
+  position: relative;
+  width: 80px;
+  height: 80px;
+  padding: space(1);
+  border: 2px solid color(border);
+  border-radius: radius(sm);
+  background: color(bg);
+  cursor: pointer;
+  transition: border-color 0.2s;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &:hover {
+    border-color: color(accent);
+  }
+
+  &[aria-current="true"] {
+    border-color: color(accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid color(accent);
+    outline-offset: 2px;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+
+  @include down(lg) {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* Lightbox styles */
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: space(4);
+  background: rgba(0, 0, 0, 0.95);
+  padding: space(4);
+  animation: fadeIn 0.2s ease-out;
+
+  @include reduced-motion {
+    animation: none;
+  }
+
+  @include down(sm) {
+    padding: space(3);
+    gap: space(2);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lightboxClose {
+  position: absolute;
+  top: space(4);
+  right: space(4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: space(8);
+  height: space(8);
+  padding: 0;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  cursor: pointer;
+  border-radius: radius(sm);
+  transition: background-color 0.2s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  &:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+
+  @include down(sm) {
+    top: space(2);
+    right: space(2);
+    width: space(7);
+    height: space(7);
+  }
+}
+
+.lightboxContent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: space(5);
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+
+  @include down(sm) {
+    gap: space(2);
+    max-height: 70vh;
+  }
+}
+
+.lightboxImageContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  border-radius: radius(sm);
+}
+
+.lightboxImage {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.lightboxNav {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: space(9);
+  height: space(9);
+  padding: 0;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  cursor: pointer;
+  border-radius: radius(sm);
+  transition: background-color 0.2s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  &:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+
+  @include down(sm) {
+    display: none;
+  }
+}
+
+.lightboxFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(4);
+  width: 100%;
+  padding-top: space(4);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lightboxCounter {
+  font-size: text(sm);
+  color: rgba(255, 255, 255, 0.7);
+  font-variant-numeric: tabular-nums;
+  @include mono-label;
+}
+
+.lightboxThumbnails {
+  display: flex;
+  gap: space(2);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+
+  /* Hide scrollbar */
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @include down(sm) {
+    gap: space(1);
+  }
+}
+
+.lightboxThumbnail {
+  flex-shrink: 0;
+  position: relative;
+  width: 50px;
+  height: 50px;
+  padding: space(1);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: radius(sm);
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: border-color 0.2s;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  &[aria-current="true"] {
+    border-color: white;
+  }
+
+  &:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+
+  @include down(sm) {
+    width: 40px;
+    height: 40px;
+  }
+}

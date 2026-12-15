@@ -6,6 +6,17 @@
   gap: space(7);
 }
 
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: space(8);
+
+  @include down(lg) {
+    grid-template-columns: 1fr;
+    gap: space(6);
+  }
+}
+
 .cover {
   overflow: hidden;
   border-radius: radius(sm);
@@ -14,14 +25,13 @@
   img {
     width: 100%;
     height: auto;
-    max-height: 42rem;
     object-fit: cover;
   }
 }
 
 .layout {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: 1fr;
   gap: space(8);
 
   @include down(lg) {
@@ -40,11 +50,14 @@
 }
 
 .aside {
-  align-self: start;
   padding: space(5);
   background: color(surface-soft);
   border-top: 2px solid color(accent);
   border-radius: 0 0 radius(sm) radius(sm);
+
+  .hero & {
+    align-self: start;
+  }
 }
 
 .asideHeading {
@@ -101,16 +114,4 @@
 .sectionTitle {
   margin: 0 0 space(5);
   font-size: text(2xl);
-}
-
-.gallery {
-  display: grid;
-  gap: space(4);
-  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
-
-  img {
-    width: 100%;
-    height: auto;
-    border-radius: radius(sm);
-  }
 }

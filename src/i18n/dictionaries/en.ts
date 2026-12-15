@@ -39,6 +39,10 @@ const en = {
     visitSite: "Visit site",
     gallery: "Gallery",
     related: "More in this category",
+    previousImage: "Previous image",
+    nextImage: "Next image",
+    fullscreenImage: "View fullscreen",
+    tbc: "[TBC]",
   },
   home: {
     latestWork: "Latest work",
@@ -47,6 +51,8 @@ const en = {
     prevTestimonial: "Previous testimonial",
     nextTestimonial: "Next testimonial",
     goToTestimonial: (n: number) => `Show testimonial ${n}`,
+    readMore: "Read more",
+    readLess: "Show less",
   },
   contact: {
     phone: "Phone",
