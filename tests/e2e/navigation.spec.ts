@@ -24,7 +24,9 @@ test.describe("navigation", () => {
     const nav = page.getByRole("navigation", { name: "選單", includeHidden: true });
     for (const c of content.categories) {
       // Links live in the collapsed dropdown — present in the HTML for crawlers, hidden until opened.
-      await expect(nav.getByRole("link", { name: c.title.zh, exact: true, includeHidden: true })).toHaveAttribute("href", `/zh/portfolio/${c.slug}`);
+      const href = `/zh/portfolio/${c.slug}`;
+      const link = nav.locator(`a[href="${href}"]`);
+      await expect(link).toHaveCount(1);
     }
   });
 

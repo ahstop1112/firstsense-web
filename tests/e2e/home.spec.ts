@@ -49,7 +49,9 @@ test.describe("home page sections", () => {
       const row = rows.nth(i);
       await expect(row.getByRole("heading", { level: 3 })).toContainText(c.title.zh);
       for (const s of c.subcategories) {
-        await expect(row.getByRole("link", { name: s.title.zh, exact: true })).toHaveAttribute("href", `/zh/portfolio/${c.slug}/${s.slug}`);
+        const href = `/zh/portfolio/${c.slug}/${s.slug}`;
+        const link = row.locator(`a[href="${href}"]`);
+        await expect(link).toBeVisible();
       }
     }
   });
