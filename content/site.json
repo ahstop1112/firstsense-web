@@ -5,22 +5,22 @@
     "en": "First Sense Design"
   },
   "tagline": {
-    "zh": "設計 · 印刷 · 活動製作 · 數碼方案",
-    "en": "Design · Print · Events · Digital"
+    "zh": "平面設計 · 印刷 · 展覽及活動製作 · 數位設計",
+    "en": "Graphic Design · Print · Events · Digital"
   },
   "blurb": {
-    "zh": "香港傷殘青年協會轄下社會企業，自 1995 年起提供設計及印刷服務。（待核對）",
-    "en": "A social enterprise of the Hong Kong Federation of Handicapped Youth, providing design and print services since 1995. (TBC)"
+    "zh": "香港傷殘青年協會轄下社會企業，自 1995 年起提供設計及印刷服務",
+    "en": "A social enterprise of the Hong Kong Federation of Handicapped Youth, providing design and print services since 1995"
   },
-  "url": "https://www.example.com",
+  "url": "https://firstsensedesign.hk",
   "logo": {
     "src": "/images/logo.svg",
     "alt": {
       "zh": "創視設計標誌",
       "en": "First Sense Design logo"
     },
-    "width": 160,
-    "height": 48
+    "width": 460,
+    "height": 514
   },
   "defaultSeo": {
     "title": {
@@ -42,16 +42,16 @@
     }
   },
   "contact": {
-    "phone": "+852 2338 8736",
-    "whatsapp": "85223388736",
-    "email": "hello@example.com",
+    "phone": "+852 2338 6736",
+    "whatsapp": "85223386736",
+    "email": "firstsense@hkfhy.org.hk",
     "address": {
-      "zh": "香港九龍（地址待定）",
-      "en": "Kowloon, Hong Kong (TBC)"
+      "zh": "香港九龍樂富橫頭磡邨宏德樓地下17號",
+      "en": "No. 17, G/F, Wang Tak House, Wang Tau Hom Estate, Lok Fu, Kowloon, Hong Kong"
     },
     "hours": {
-      "zh": "星期一至五 上午10時至下午7時",
-      "en": "Mon–Fri, 10am–7pm"
+      "zh": "星期一至五 09:30–17:30\n星期六 09:30–13:30\n星期日及公眾假期休息",
+      "en": "Mon–Fri 09:30–17:30\nSat 09:30–13:30\nClosed on Sundays and public holidays"
     },
     "fax": "+852 2794 3341"
   },

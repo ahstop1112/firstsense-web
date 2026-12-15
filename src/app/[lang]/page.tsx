@@ -58,6 +58,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               prev: dict.home.prevTestimonial,
               next: dict.home.nextTestimonial,
               goTo: home.testimonials.items.map((_, n) => dict.home.goToTestimonial(n + 1)),
+              readMore: dict.home.readMore,
+              readLess: dict.home.readLess,
             }}
           />
         </Section>

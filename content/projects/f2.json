@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/project.schema.json",
+  "slug": "f2",
+  "category": "printing",
+  "subcategory": "flyer",
+  "title": {
+    "zh": "保良局歷史博物館宣傳單張",
+    "en": "Po Leung Kuk Museum Promotional Flyer"
+  },
+  "summary": {
+    "zh": "單張項目：保良局歷史博物館宣傳單張。",
+    "en": "Flyer project: Po Leung Kuk Museum Promotional Flyer. (Summary TBC)"
+  },
+  "body": [],
+  "publishedAt": "2026-11-28",
+  "featured": true,
+  "cover": {
+    "src": "/images/projects/f2/cover.png",
+    "alt": {
+      "zh": "保良局歷史博物館宣傳單張",
+      "en": "Po Leung Kuk Museum Promotional Flyer"
+    },
+    "width": 1600,
+    "height": 1067
+  },
+  "gallery": [],
+  "tags": [
+    {
+      "zh": "單張",
+      "en": "Flyer"
+    }
+  ],
+  "details": {
+    "template": "print",
+    "specs": []
+  }
+}

@@ -4,6 +4,7 @@ import { htmlLang, locales, t } from "@/i18n";
 import { assertLocale } from "@/lib/locale";
 import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
+import { ScrollRestoration } from "@/components/ScrollRestoration/ScrollRestoration";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
 import styles from "./layout.module.scss";
 import "@fontsource/noto-sans-hk/400.css";
@@ -41,6 +42,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   return (
     <html lang={htmlLang[locale]}>
       <body>
+        <ScrollRestoration />
         <Header locale={locale} />
         <main id="main" className={styles.main}>
           {children}

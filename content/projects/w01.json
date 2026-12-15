@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/project.schema.json",
+  "slug": "w01",
+  "category": "online",
+  "subcategory": "website",
+  "title": {
+    "zh": "勞工及福利局 –《無障礙共融Guide》推廣傷健共融電子教材資料庫",
+    "en": "Labour and Welfare Bureau – Barrier-free Inclusion Guide e-learning resource database"
+  },
+  "summary": {
+    "zh": "網頁項目：勞工及福利局 –《無障礙共融Guide》推廣傷健共融電子教材資料庫。",
+    "en": "Website project: Labour and Welfare Bureau – Barrier-free Inclusion Guide e-learning resource database. (Summary TBC)"
+  },
+  "body": [],
+  "publishedAt": "2026-11-10",
+  "featured": false,
+  "cover": {
+    "src": "/images/projects/w01/cover.png",
+    "alt": {
+      "zh": "勞工及福利局 –《無障礙共融Guide》推廣傷健共融電子教材資料庫",
+      "en": "Labour and Welfare Bureau – Barrier-free Inclusion Guide e-learning resource database"
+    },
+    "width": 1600,
+    "height": 974
+  },
+  "gallery": [],
+  "tags": [
+    {
+      "zh": "網頁",
+      "en": "Website"
+    }
+  ],
+  "details": {
+    "template": "online",
+    "deliverables": []
+  }
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import styles from "./Testimonials.module.scss";
 
@@ -14,6 +14,40 @@ interface Labels {
   prev: string;
   next: string;
   goTo: string[]; // one label per item
+  readMore: string;
+  readLess: string;
+}
+
+/** Quote clamped to 3 lines; the toggle only appears when the text actually overflows. */
+function Quote({ text, labels }: { text: string; labels: Pick<Labels, "readMore" | "readLess"> }) {
+  const ref = useRef<HTMLQuoteElement>(null);
+  const [open, setOpen] = useState(false);
+  const [overflows, setOverflows] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => {
+      if (!open) setOverflows(el.scrollHeight > el.clientHeight + 1);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [open]);
+
+  return (
+    <>
+      <blockquote ref={ref} className={styles.quote} data-clamped={!open || undefined}>
+        {text}
+      </blockquote>
+      {(overflows || open) && (
+        <button type="button" className={styles.toggle} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+          {open ? labels.readLess : labels.readMore}
+        </button>
+      )}
+    </>
+  );
 }
 
 /** Scroll-snap carousel: swipeable without JS, buttons + dots with JS. */
@@ -46,7 +80,7 @@ export function Testimonials({ items, labels }: { items: TestimonialItem[]; labe
         {items.map((it, i) => (
           <figure key={i} className={styles.slide} aria-hidden={i !== index} data-active={i === index || undefined}>
             <Icon name="quote" size={28} className={styles.mark} />
-            <blockquote>{it.quote}</blockquote>
+            <Quote text={it.quote} labels={labels} />
             <figcaption>
               <span className={styles.name}>{it.name}</span>
               {it.org && <span className={styles.org}>{it.org}</span>}

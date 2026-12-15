@@ -12,12 +12,19 @@ export function PrintTemplate({ details, locale }: { details: Details; locale: L
         {dict.project.specs}
       </h2>
       <dl className={styles.specs}>
-        {details.specs.map((s, i) => (
-          <div key={i}>
-            <dt>{t(s.label, locale)}</dt>
-            <dd>{t(s.value, locale)}</dd>
+        {details.specs.length > 0 ? (
+          details.specs.map((s, i) => (
+            <div key={i}>
+              <dt>{t(s.label, locale)}</dt>
+              <dd>{t(s.value, locale)}</dd>
+            </div>
+          ))
+        ) : (
+          <div>
+            <dt>{dict.project.specs}</dt>
+            <dd>{dict.project.tbc}</dd>
           </div>
-        ))}
+        )}
       </dl>
     </section>
   );

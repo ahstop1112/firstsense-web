@@ -2,8 +2,8 @@
   "$schema": "../../schemas/page-contact.schema.json",
   "seo": {
     "description": {
-      "zh": "聯絡創視設計查詢印刷、活動製作及網站設計報價。",
-      "en": "Contact First Sense Design for print, event and website quotes."
+      "zh": "聯絡創視設計，查詢平面設計、印刷、展覽及活動製作及網頁設計報價。",
+      "en": "Contact First Sense Design for graphic design, print, event and website quotes."
     }
   },
   "eyebrow": {

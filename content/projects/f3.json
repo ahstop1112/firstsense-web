@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/project.schema.json",
+  "slug": "f3",
+  "category": "printing",
+  "subcategory": "flyer",
+  "title": {
+    "zh": "香港大學心理學系課程簡介單張",
+    "en": "HKU Department of Psychology Programme Flyer"
+  },
+  "summary": {
+    "zh": "單張項目：香港大學心理學系課程簡介單張。",
+    "en": "Flyer project: HKU Department of Psychology Programme Flyer. (Summary TBC)"
+  },
+  "body": [],
+  "publishedAt": "2026-11-15",
+  "featured": false,
+  "cover": {
+    "src": "/images/projects/f3/cover.png",
+    "alt": {
+      "zh": "香港大學心理學系課程簡介單張",
+      "en": "HKU Department of Psychology Programme Flyer"
+    },
+    "width": 1600,
+    "height": 1067
+  },
+  "gallery": [],
+  "tags": [
+    {
+      "zh": "單張",
+      "en": "Flyer"
+    }
+  ],
+  "details": {
+    "template": "print",
+    "specs": []
+  }
+}

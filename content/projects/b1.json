@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/project.schema.json",
+  "slug": "b1",
+  "category": "printing",
+  "subcategory": "brochure",
+  "title": {
+    "zh": "香港中資銀行協會書冊 –「鐘聲」2026年",
+    "en": "Chinese Banking Association of Hong Kong – “Bell” 2026"
+  },
+  "summary": {
+    "zh": "書刊項目：香港中資銀行協會書冊 –「鐘聲」2026年。",
+    "en": "Publication project: Chinese Banking Association of Hong Kong – “Bell” 2026. (Summary TBC)"
+  },
+  "body": [],
+  "year": 2026,
+  "publishedAt": "2026-12-01",
+  "featured": true,
+  "cover": {
+    "src": "/images/projects/b1/cover.png",
+    "alt": {
+      "zh": "香港中資銀行協會書冊 –「鐘聲」2026年",
+      "en": "Chinese Banking Association of Hong Kong – “Bell” 2026"
+    },
+    "width": 1600,
+    "height": 1067
+  },
+  "gallery": [],
+  "tags": [
+    {
+      "zh": "書刊",
+      "en": "Publication"
+    }
+  ],
+  "details": {
+    "template": "print",
+    "specs": []
+  }
+}

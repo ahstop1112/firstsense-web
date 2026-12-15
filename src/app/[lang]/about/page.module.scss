@@ -1,8 +1,15 @@
 @use "styles" as *;
 
+.subheading {
+  margin: 0 0 space(4);
+  color: color(accent);
+  font-size: text(xl);
+  font-weight: 700;
+}
+
 .intro {
   max-width: 48rem;
-  font-size: text(lg);
+  font-size: text(base);
   line-height: 1.9;
 
   p {
@@ -25,30 +32,50 @@
   border-radius: radius(sm);
 }
 
-.values {
+.section {
+  margin-top: space(8);
+}
+
+.sectionHeading {
+  margin: 0 0 space(4);
+  color: color(accent);
+  font-size: text(xl);
+}
+
+.sectionIntro {
+  max-width: 48rem;
+  margin: 0;
+}
+
+.grid {
   @include list-reset;
   display: grid;
   gap: space(5);
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  margin-top: space(8);
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: space(5);
+
+  @include down(lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include down(md) {
+    grid-template-columns: 1fr;
+  }
 
   li {
     padding: space(6);
     background: color(bg);
     border-top: 2px solid color(accent);
   }
-  h2 {
-    margin: space(2) 0;
-    font-size: text(xl);
+  h3 {
+    margin: 0 0 space(3);
+    color: color(accent);
+    font-size: text(md);
+    font-weight: 700;
   }
   p {
     margin: 0;
-    color: color(muted);
+    font-size: text(base);
+    line-height: 1.8;
   }
 }
 
-.num {
-  font-family: var(--font-mono);
-  font-size: text(xs);
-  color: color(accent);
-}

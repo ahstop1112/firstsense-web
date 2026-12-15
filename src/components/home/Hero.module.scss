@@ -79,7 +79,7 @@
   @include list-reset;
   display: flex;
   gap: space(3);
-  font-size: text(xs);
+  font-size: text(sm);
   color: color(on-dark-muted);
 
   li + li::before {
@@ -119,7 +119,7 @@
   display: block;
   color: color(on-dark-muted);
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }

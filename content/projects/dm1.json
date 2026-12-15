@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/project.schema.json",
+  "slug": "dm1",
+  "category": "online",
+  "subcategory": "edm",
+  "title": {
+    "zh": "香港電訊電子賀咭",
+    "en": "HKT e-Greeting Card"
+  },
+  "summary": {
+    "zh": "電子直效郵件項目：香港電訊電子賀咭。",
+    "en": "eDM project: HKT e-Greeting Card. (Summary TBC)"
+  },
+  "body": [],
+  "publishedAt": "2026-11-23",
+  "featured": true,
+  "cover": {
+    "src": "/images/projects/dm1/cover.png",
+    "alt": {
+      "zh": "香港電訊電子賀咭",
+      "en": "HKT e-Greeting Card"
+    },
+    "width": 698,
+    "height": 469
+  },
+  "gallery": [],
+  "tags": [
+    {
+      "zh": "電子直效郵件",
+      "en": "eDM"
+    }
+  ],
+  "details": {
+    "template": "online",
+    "deliverables": []
+  }
+}

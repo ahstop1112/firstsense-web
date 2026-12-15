@@ -6,11 +6,19 @@ import { routes } from "@/lib/routes";
 import { Icon } from "@/components/ui/Icon";
 import styles from "./ProjectCard.module.scss";
 
-/** "印刷品 · 單張" */
+/** "平面設計 · 單張" or just "平面設計" if category and subcategory labels are identical */
 export function projectMeta(project: Project, locale: Locale): string {
   const cat = getCategory(project.category);
   const sub = cat?.subcategories.find((s) => s.slug === project.subcategory);
-  return [cat && t(cat.title, locale), sub && t(sub.title, locale)].filter(Boolean).join(" · ");
+  const catTitle = cat && t(cat.title, locale);
+  const subTitle = sub && t(sub.title, locale);
+
+  // Don't show subcategory if it's identical to category title
+  if (catTitle && subTitle && catTitle === subTitle) {
+    return catTitle;
+  }
+
+  return [catTitle, subTitle].filter(Boolean).join(" · ");
 }
 
 export function ProjectCard({ project, locale, headingLevel = 3 }: { project: Project; locale: Locale; headingLevel?: 2 | 3 }) {

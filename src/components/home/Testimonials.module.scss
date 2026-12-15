@@ -13,6 +13,7 @@
 
 .track {
   display: flex;
+  align-items: flex-start;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -32,10 +33,18 @@
   gap: space(4);
   text-align: center;
 
-  blockquote {
+  .quote {
     margin: 0;
-    font-size: text(xl);
+    font-size: text(md);
     line-height: 1.7;
+
+    &[data-clamped] {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      overflow: hidden;
+    }
   }
   figcaption {
     display: flex;
@@ -51,12 +60,29 @@
 
 .name {
   color: color(accent);
+  font-size: text(base);
   font-weight: 500;
+}
+
+.toggle {
+  margin-top: calc(-1 * space(2));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: color(muted);
+  font-size: text(sm);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+
+  &:hover {
+    color: color(accent);
+  }
 }
 
 .org {
   color: color(muted);
-  font-size: text(xs);
+  font-size: text(sm);
 }
 
 .nav {

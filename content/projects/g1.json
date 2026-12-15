@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/project.schema.json",
+  "slug": "g1",
+  "category": "event-production",
+  "subcategory": "product",
+  "title": {
+    "zh": "香港空運貨站利是封",
+    "en": "Hactl Red Packets"
+  },
+  "summary": {
+    "zh": "禮品訂製項目：香港空運貨站利是封。",
+    "en": "Gift project: Hactl Red Packets. (Summary TBC)"
+  },
+  "body": [],
+  "publishedAt": "2026-11-27",
+  "featured": true,
+  "cover": {
+    "src": "/images/projects/g1/cover.png",
+    "alt": {
+      "zh": "香港空運貨站利是封",
+      "en": "Hactl Red Packets"
+    },
+    "width": 1067,
+    "height": 1600
+  },
+  "gallery": [],
+  "tags": [
+    {
+      "zh": "禮品訂製",
+      "en": "Gift"
+    }
+  ],
+  "details": {
+    "template": "event",
+    "highlights": []
+  }
+}

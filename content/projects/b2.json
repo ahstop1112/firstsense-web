@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/project.schema.json",
+  "slug": "b2",
+  "category": "printing",
+  "subcategory": "brochure",
+  "title": {
+    "zh": "聖公會聖基道兒童院2024年年報",
+    "en": "SKH St Christopher’s Home Annual Report 2024"
+  },
+  "summary": {
+    "zh": "書刊項目：聖公會聖基道兒童院2024年年報。",
+    "en": "Publication project: SKH St Christopher’s Home Annual Report 2024. (Summary TBC)"
+  },
+  "body": [],
+  "year": 2024,
+  "publishedAt": "2026-11-14",
+  "featured": false,
+  "cover": {
+    "src": "/images/projects/b2/cover.png",
+    "alt": {
+      "zh": "聖公會聖基道兒童院2024年年報",
+      "en": "SKH St Christopher’s Home Annual Report 2024"
+    },
+    "width": 1600,
+    "height": 1067
+  },
+  "gallery": [],
+  "tags": [
+    {
+      "zh": "書刊",
+      "en": "Publication"
+    }
+  ],
+  "details": {
+    "template": "print",
+    "specs": []
+  }
+}

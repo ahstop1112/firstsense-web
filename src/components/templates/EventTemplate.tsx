@@ -7,21 +7,23 @@ type Details = Extract<ProjectDetails, { template: "event" }>;
 
 export function EventTemplate({ details, locale }: { details: Details; locale: Locale }) {
   const dict = getDictionary(locale);
-  const date = new Intl.DateTimeFormat(htmlLang[locale], { dateStyle: "long", timeZone: "Asia/Hong_Kong" }).format(
-    new Date(`${details.date}T00:00:00+08:00`),
-  );
+  const date =
+    details.date &&
+    new Intl.DateTimeFormat(htmlLang[locale], { dateStyle: "long", timeZone: "Asia/Hong_Kong" }).format(
+      new Date(`${details.date}T00:00:00+08:00`),
+    );
   return (
     <section>
       <dl className={styles.specs}>
         <div>
           <dt>{dict.project.date}</dt>
           <dd>
-            <time dateTime={details.date}>{date}</time>
+            {details.date ? <time dateTime={details.date}>{date}</time> : dict.project.tbc}
           </dd>
         </div>
         <div>
           <dt>{dict.project.venue}</dt>
-          <dd>{t(details.venue, locale)}</dd>
+          <dd>{details.venue ? t(details.venue, locale) : dict.project.tbc}</dd>
         </div>
       </dl>
       {details.highlights.length > 0 && (

@@ -10,7 +10,7 @@
   @include container;
   display: grid;
   gap: space(6);
-  grid-template-columns: 1.6fr repeat(3, 1fr);
+  grid-template-columns: 1.4fr 0.8fr 0.7fr 1.6fr;
   padding-block: space(8) space(7);
 
   @include down(lg) {
@@ -29,7 +29,7 @@
 
   img {
     align-self: flex-start;
-    height: 48px;
+    height: 108px;
     width: auto;
   }
   p {

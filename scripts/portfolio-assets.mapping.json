@@ -1,0 +1,440 @@
+{
+  "version": "2.0",
+  "expandedScope": "2026-12-14",
+  "sourceDirectory": "../first-sense-photos",
+  "destinationBase": "public/images/projects",
+  "formats": ["png", "jpg", "jpeg", "heic", "tif", "tiff"],
+  "optimization": {
+    "png": {
+      "compression": 9,
+      "adaptiveFiltering": true,
+      "preserveTransparency": true,
+      "targetSize": {
+        "cover": "100-300KB",
+        "logo": "50-300KB",
+        "gallery": "200-500KB"
+      }
+    },
+    "jpeg": {
+      "quality": 85,
+      "progressive": true,
+      "targetSize": {
+        "cover": "100-300KB",
+        "photo": "200-500KB"
+      }
+    },
+    "heicToJpeg": {
+      "quality": 85,
+      "progressive": true,
+      "tool": "sharp-or-sips"
+    },
+    "tiffToPng": {
+      "compression": 9,
+      "preserveTransparency": true
+    },
+    "resizing": {
+      "coverMaxPx": 1600,
+      "galleryMaxPx": 2560,
+      "neverUpscale": true,
+      "preserveAspectRatio": true
+    }
+  },
+  "projects": {
+    "png18": [
+      {
+        "projectId": "b1",
+        "category": "printing",
+        "subcategory": "brochure",
+        "sourceFiles": [
+          {
+            "path": "Brochure/BL1-CBA Issue 30.png",
+            "format": "png",
+            "destinationPath": "b1/cover.png"
+          }
+        ],
+        "coverAction": "REPLACE_SVG",
+        "galleryCount": 0
+      },
+      {
+        "projectId": "b2",
+        "category": "printing",
+        "subcategory": "brochure",
+        "sourceFiles": [
+          {
+            "path": "Brochure/BL2-2024-SKH AnnualReport_web-03-12.png",
+            "format": "png",
+            "destinationPath": "b2/cover.png"
+          }
+        ],
+        "coverAction": "REPLACE_SVG",
+        "galleryCount": 0
+      },
+      {
+        "projectId": "f1",
+        "category": "printing",
+        "subcategory": "flyer",
+        "sourceFiles": [
+          {
+            "path": "Flyer/F1.png",
+            "format": "png",
+            "destinationPath": "f1/cover.png",
+            "note": "Prefer PNG over TIF source"
+          }
+        ],
+        "coverAction": "REPLACE_SVG",
+        "galleryCount": 0
+      },
+      {
+        "projectId": "f2",
+        "category": "printing",
+        "subcategory": "flyer",
+        "sourceFiles": [
+          {
+            "path": "Flyer/F2.png",
+            "format": "png",
+            "destinationPath": "f2/cover.png"
+          }
+        ],
+        "coverAction": "REPLACE_SVG",
+        "galleryCount": 0
+      },
+      {
+        "projectId": "f3",
+        "category": "printing",
+        "subcategory": "flyer",
+        "sourceFiles": [
+          {
+            "path": "Flyer/F3.png",
+            "format": "png",
+            "destinationPath": "f3/cover.png",
+            "note": "Prefer PNG over JPG reference"
+          }
+        ],
+        "coverAction": "REPLACE_SVG",
+        "galleryCount": 0
+      },
+      {
+        "projectId": "g1",
+        "category": "event-production",
+        "subcategory": "gift",
+        "sourceFiles": [
+          {
+            "path": "Event_Production/Gift/G1.png",
+            "format": "png",
+            "destinationPath": "g1/cover.png",
+            "note": "Oversized PNG (19.9MB), requires resizing"
+          }
+        ],
+        "coverAction": "REPLACE_SVG",
+        "galleryCount": 0
+      },
+      {
+        "projectId": "g2",
+        "category": "event-production",
+        "subcategory": "gift",
+        "sourceFiles": [
+          {
+            "path": "Event_Production/Gift/G2.png",
+            "format": "png",
+            "destinationPath": "g2/cover.png"
+          }
+        ],
+        "coverAction": "REPLACE_SVG",
+        "galleryCount": 0
+      },
+      {
+        "projectId": "g3",
+        "category": "event-production",
+        "subcategory": "gift",
+        "sourceFiles": [
+          {
+            "path": "Event_Production/Gift/G3.png",
+            "format": "png",
+            "destinationPath": "g3/cover.png"
+          }
+        ],
+        "coverAction": "REPLACE_SVG",
+        "galleryCount": 0
+      },
+      {
+        "projectId": "g4",
+        "category": "event-production",
+        "subcategory": "gift",
+        "sourceFiles": [
+          {
+            "path": "Event_Production/Gift/G4.png",
+            "format": "png",
+            "destinationPath": "g4/cover.png"
+          }
+        ],
+        "coverAction": "REPLACE_SVG",
+        "galleryCount": 0
+      },
+      {
+        "projectId": "lg1",
+        "category": "printing",
+        "subcategory": "logo",
+        "sourceFiles": [
+          {
+            "path": "Logo/LG1.png",
+            "format": "png",
+            "destinationPath": "lg1/cover.png"
+          }
+        ],
+        "coverAction": "REPLACE_SVG",
+        "galleryCount": 0
+      },
+      {
+        "projectId": "lg2",
+        "category": "printing",
+        "subcategory": "logo",
+        "sourceFiles": [
+          {
+            "path": "Logo/LG2.png",
+            "format": "png",
+            "destinationPath": "lg2/cover.png",
+            "note": "JPG reference available but PNG preferred"
+          }
+        ],
+        "coverAction": "REPLACE_SVG",
+        "galleryCount": 0
+      },
+      {
+        "projectId": "lg3",
+        "category": "printing",
+        "subcategory": "logo",
+        "sourceFiles": [
+          {
+            "path": "Logo/LG3.png",
+            "format": "png",
+            "destinationPath": "lg3/cover.png"
+          }
+        ],
+        "coverAction": "REPLACE_SVG",
+        "galleryCount": 0
+      },
+      {
+        "projectId": "lg4",
+        "category": "printing",
+        "subcategory": "logo",
+        "sourceFiles": [
+          {
+            "path": "Logo/LG4-P.png",
+            "format": "png",
+            "destinationPath": "lg4/cover.png",
+            "note": "Print variant"
+          }
+        ],
+        "coverAction": "REPLACE_SVG",
+        "galleryCount": 0
+      },
+      {
+        "projectId": "lg5",
+        "category": "printing",
+        "subcategory": "logo",
+        "sourceFiles": [
+          {
+            "path": "Logo/LG5.png",
+            "format": "png",
+            "destinationPath": "lg5/cover.png",
+            "note": "JPG reference available but PNG preferred"
+          }
+        ],
+        "coverAction": "REPLACE_SVG",
+        "galleryCount": 0
+      },
+      {
+        "projectId": "lg6",
+        "category": "printing",
+        "subcategory": "logo",
+        "sourceFiles": [
+          {
+            "path": "Logo/LG6_P.png",
+            "format": "png",
+            "destinationPath": "lg6/cover.png",
+            "note": "Print variant"
+          }
+        ],
+        "coverAction": "REPLACE_SVG",
+        "galleryCount": 0
+      },
+      {
+        "projectId": "lg7",
+        "category": "printing",
+        "subcategory": "logo",
+        "sourceFiles": [
+          {
+            "path": "Logo/LG7.png",
+            "format": "png",
+            "destinationPath": "lg7/cover.png",
+            "note": "JPG reference available but PNG preferred"
+          }
+        ],
+        "coverAction": "REPLACE_SVG",
+        "galleryCount": 0
+      },
+      {
+        "projectId": "w01",
+        "category": "online",
+        "subcategory": "website",
+        "sourceFiles": [
+          {
+            "path": "Online/W01.png",
+            "format": "png",
+            "destinationPath": "w01/cover.png",
+            "note": "Web variant selected; W01_P (26MB) excluded per approval"
+          }
+        ],
+        "coverAction": "REPLACE_SVG",
+        "galleryCount": 0
+      },
+      {
+        "projectId": "w02",
+        "category": "online",
+        "subcategory": "website",
+        "sourceFiles": [
+          {
+            "path": "Online/W02.png",
+            "format": "png",
+            "destinationPath": "w02/cover.png",
+            "note": "Web variant selected; W02_P (26MB) excluded per approval"
+          }
+        ],
+        "coverAction": "REPLACE_SVG",
+        "galleryCount": 0
+      }
+    ],
+    "event2": [
+      {
+        "projectId": "e1",
+        "category": "event-production",
+        "subcategory": "event",
+        "sourceFiles": [
+          {
+            "path": "Event_Production/Event/E1A.JPG",
+            "format": "jpg",
+            "destinationPath": "e1/cover.jpg",
+            "type": "cover"
+          },
+          {
+            "path": "Event_Production/Event/E1B.JPG",
+            "format": "jpg",
+            "destinationPath": "e1/gallery-0.jpg",
+            "type": "gallery"
+          },
+          {
+            "path": "Event_Production/Event/E1C.JPG",
+            "format": "jpg",
+            "destinationPath": "e1/gallery-1.jpg",
+            "type": "gallery"
+          },
+          {
+            "path": "Event_Production/Event/E1D.JPG",
+            "format": "jpg",
+            "destinationPath": "e1/gallery-2.jpg",
+            "type": "gallery"
+          },
+          {
+            "path": "Event_Production/Event/E1E.JPG",
+            "format": "jpg",
+            "destinationPath": "e1/gallery-3.jpg",
+            "type": "gallery"
+          }
+        ],
+        "coverAction": "REPLACE_SVG",
+        "galleryCount": 4
+      },
+      {
+        "projectId": "e2",
+        "category": "event-production",
+        "subcategory": "event",
+        "sourceFiles": [
+          {
+            "path": "Event_Production/Event/E2A.HEIC",
+            "format": "heic",
+            "destinationPath": "e2/cover.jpg",
+            "type": "cover",
+            "conversion": "heic-to-jpeg"
+          },
+          {
+            "path": "Event_Production/Event/E2B.HEIC",
+            "format": "heic",
+            "destinationPath": "e2/gallery-0.jpg",
+            "type": "gallery",
+            "conversion": "heic-to-jpeg"
+          },
+          {
+            "path": "Event_Production/Event/E2C.HEIC",
+            "format": "heic",
+            "destinationPath": "e2/gallery-1.jpg",
+            "type": "gallery",
+            "conversion": "heic-to-jpeg"
+          },
+          {
+            "path": "Event_Production/Event/E2D.HEIC",
+            "format": "heic",
+            "destinationPath": "e2/gallery-2.jpg",
+            "type": "gallery",
+            "conversion": "heic-to-jpeg"
+          },
+          {
+            "path": "Event_Production/Event/E2E.HEIC",
+            "format": "heic",
+            "destinationPath": "e2/gallery-3.jpg",
+            "type": "gallery",
+            "conversion": "heic-to-jpeg"
+          }
+        ],
+        "coverAction": "REPLACE_SVG",
+        "galleryCount": 4
+      }
+    ],
+    "edm2": [
+      {
+        "projectId": "dm1",
+        "category": "online",
+        "subcategory": "edm",
+        "sourceFiles": [
+          {
+            "path": "Online/DM1.tif",
+            "format": "tif",
+            "destinationPath": "dm1/cover.png",
+            "conversion": "tif-to-png",
+            "validation": "check-metadata-before-conversion"
+          }
+        ],
+        "coverAction": "REPLACE_SVG",
+        "galleryCount": 0
+      },
+      {
+        "projectId": "dm2",
+        "category": "online",
+        "subcategory": "edm",
+        "sourceFiles": [
+          {
+            "path": "Online/DM2.tif",
+            "format": "tif",
+            "destinationPath": "dm2/cover.png",
+            "conversion": "tif-to-png",
+            "validation": "check-metadata-before-conversion"
+          }
+        ],
+        "coverAction": "REPLACE_SVG",
+        "galleryCount": 0
+      }
+    ]
+  },
+  "summary": {
+    "totalProjects": 22,
+    "pngBasedProjects": 18,
+    "eventPhotographyProjects": 2,
+    "tiffBasedProjects": 2,
+    "totalSourceFiles": 42,
+    "exclusions": {
+      "mockupTemplates": "Brochure/Mock up/* (3 JPGs)",
+      "obsoleteTemplate": "Old information/Template Sample_20260316.png",
+      "printVariantsExcluded": "Online/W01_P.png, Online/W02_P.png",
+      "referenceFormats": "LG*.jpg, F3.jpg, G1.HEIC (kept as reference only)"
+    }
+  }
+}

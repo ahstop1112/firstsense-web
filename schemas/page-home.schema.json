@@ -332,6 +332,25 @@
           ],
           "additionalProperties": false
         },
+        "heading": {
+          "description": "Red sub-heading above the lead paragraph",
+          "type": "object",
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false
+        },
         "lead": {
           "type": "object",
           "properties": {
@@ -463,8 +482,7 @@
       },
       "required": [
         "title",
-        "lead",
-        "body"
+        "lead"
       ],
       "additionalProperties": false
     },

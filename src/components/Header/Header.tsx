@@ -4,6 +4,7 @@ import { getCategories, getSite } from "@/content";
 import { getDictionary, t, type Locale } from "@/i18n";
 import { routes } from "@/lib/routes";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher/LanguageSwitcher";
+import { features } from "@/lib/features";
 import { Icon } from "@/components/ui/Icon";
 import { NavShell } from "./NavShell";
 import styles from "./Header.module.scss";
@@ -71,7 +72,7 @@ export function Header({ locale }: { locale: Locale }) {
           </ul>
         </NavShell>
 
-        <LanguageSwitcher current={locale} label={dict.nav.languageSwitcher} />
+        {features.languageSwitcher && <LanguageSwitcher current={locale} label={dict.nav.languageSwitcher} />}
       </div>
     </header>
   );

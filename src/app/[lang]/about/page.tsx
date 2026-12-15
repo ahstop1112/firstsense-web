@@ -34,6 +34,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
       />
       <Section tone="soft">
         <div className={styles.intro}>
+          {about.subheading && <h2 className={styles.subheading}>{t(about.subheading, locale)}</h2>}
           {about.intro.map((p, i) => (
             <p key={i}>{t(p, locale)}</p>
           ))}
@@ -48,17 +49,22 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
             className={styles.image}
           />
         )}
-        {about.values.length > 0 && (
-          <ol className={styles.values}>
-            {about.values.map((v, i) => (
-              <li key={i}>
-                <span className={styles.num}>{String(i + 1).padStart(2, "0")}</span>
-                <h2>{t(v.title, locale)}</h2>
-                <p>{t(v.text, locale)}</p>
-              </li>
-            ))}
-          </ol>
-        )}
+        {about.sections.map((s, si) => (
+          <section key={si} className={styles.section} aria-labelledby={`about-section-${si}`}>
+            <h2 id={`about-section-${si}`} className={styles.sectionHeading}>
+              {t(s.heading, locale)}
+            </h2>
+            {s.intro && <p className={styles.sectionIntro}>{t(s.intro, locale)}</p>}
+            <ul className={styles.grid}>
+              {s.items.map((v, i) => (
+                <li key={i}>
+                  <h3>{t(v.title, locale)}</h3>
+                  <p>{t(v.text, locale)}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </Section>
     </>
   );

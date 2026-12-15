@@ -40,7 +40,7 @@
     },
     "names": [
       {
-        "zh": "客戶 A",
+        "zh": "保良局",
         "en": "Client A"
       },
       {
@@ -52,7 +52,7 @@
         "en": "PCCW"
       },
       {
-        "zh": "客戶 D",
+        "zh": "香港復康聯會",
         "en": "Client D"
       }
     ]
@@ -70,13 +70,13 @@
       "zh": "成就所長。",
       "en": "brings out the best."
     },
-    "lead": {
-      "zh": "創視設計是香港傷殘青年協會以社會企業模式營運的設計及印刷公司。自 1995 年以來，我們以誠懇和專業的態度，為客戶提供平面設計及印刷服務。（示範文字，待核對）",
-      "en": "First Sense Design is a design and print studio run as a social enterprise. Since 1995 we have delivered graphic design and printing with sincerity and professionalism. (Sample copy — TBC)"
+    "heading": {
+      "zh": "每一個點，都是極致視覺的綻放",
+      "en": "Every dot, a burst of visual excellence"
     },
-    "body": {
-      "zh": "我們的客戶來自政府部門、非牟利機構、工商企業以至國際品牌。由構思、設計到印刷製作一手包辦，為客戶提供完整而可靠的方案。（示範文字）",
-      "en": "Our clients range from government departments and NGOs to businesses and international brands. We take every project from concept and design through to production. (Sample copy)"
+    "lead": {
+      "zh": "創視設計成立於1995年，是一間以商業市場標準為主導的高品質平面設計公司。作為香港傷殘青年協會（傷青會）首個自負盈虧的社會企業，我們集結了一群具備豐富經驗與市場敏銳度的殘疾設計師。我們憑藉紮實的專業實力、誠懇的服務態度以及靈活的推廣策略，贏得政府部門、非政府機構、中小企業及國際品牌的長期訂單。",
+      "en": "Founded in 1995, First Sense Design is a high-quality graphic design studio held to commercial-market standards. As the first self-financing social enterprise of the Hong Kong Federation of Handicapped Youth (HKFHY), we bring together experienced, market-savvy designers with disabilities. Solid expertise, sincere service and flexible promotional strategies have earned us long-term work from government departments, NGOs, SMEs and international brands."
     },
     "facts": [
       {
@@ -91,12 +91,12 @@
       },
       {
         "label": {
-          "zh": "營運",
-          "en": "Operated by"
+          "zh": "背景",
+          "en": "Background"
         },
         "value": {
-          "zh": "香港傷殘青年協會社會企業（待核對）",
-          "en": "HKFHY social enterprise (TBC)"
+          "zh": "香港傷殘青年協會社會企業",
+          "en": "Social enterprise of the HKFHY"
         }
       }
     ],
@@ -218,7 +218,7 @@
           "zh": "完成項目",
           "en": "Projects delivered"
         },
-        "value": "000",
+        "value": "1000",
         "suffix": "+"
       },
       {
@@ -226,7 +226,7 @@
           "zh": "服務客戶",
           "en": "Clients served"
         },
-        "value": "000",
+        "value": "300",
         "suffix": "+"
       }
     ]
@@ -239,44 +239,80 @@
     "items": [
       {
         "quote": {
-          "zh": "（客戶評價示例）請替換為客戶對年報或小冊子項目的評價。",
-          "en": "(Sample testimonial) Replace with a client quote about an annual report or brochure project."
+          "zh": "I like both the colour and the design! It gives me the impression of the Society's rapture for its golden harvest for the past 22 years! It also reflects the element of love and warmth as the alphabet 22 forms a heart in the middle. It's really fabulous! Please pass our appreciations to the designer and thank him/her again for designing such a great pamphlet and poster for us. Of course, without your coordination and communications with the designer, it won't be done successfully. Thanks again!",
+          "en": "I like both the colour and the design! It gives me the impression of the Society's rapture for its golden harvest for the past 22 years! It also reflects the element of love and warmth as the alphabet 22 forms a heart in the middle. It's really fabulous! Please pass our appreciations to the designer and thank him/her again for designing such a great pamphlet and poster for us. Of course, without your coordination and communications with the designer, it won't be done successfully. Thanks again!"
         },
         "name": {
-          "zh": "客戶姓名",
-          "en": "Client name"
+          "zh": "Winnie So",
+          "en": "Winnie So"
         },
         "org": {
-          "zh": "機構部門",
-          "en": "Organisation"
+          "zh": "The Department of Nursing Studies, The University of Hong Kong",
+          "en": "The Department of Nursing Studies, The University of Hong Kong"
         }
       },
       {
         "quote": {
-          "zh": "（客戶評價示例）請替換為客戶對活動製作項目的評價。",
-          "en": "(Sample testimonial) Replace with a client quote about an event production project."
+          "zh": "感謝貴公司的努力，在過去三期的尚德中心季刊都能夠合成我們期望的質素，包括排版、設計及用色，保持到合人滿意的效果，多謝你們同事的心思，特別是今期拿刊的相片印出來好清晰，送貨人員都有禮貌，謝謝。",
+          "en": "感謝貴公司的努力，在過去三期的尚德中心季刊都能夠合成我們期望的質素，包括排版、設計及用色，保持到合人滿意的效果，多謝你們同事的心思，特別是今期拿刊的相片印出來好清晰，送貨人員都有禮貌，謝謝。"
         },
         "name": {
-          "zh": "客戶姓名",
-          "en": "Client name"
-        },
-        "org": {
-          "zh": "機構部門",
-          "en": "Organisation"
+          "zh": "基督教靈實協會尚德中心",
+          "en": "基督教靈實協會尚德中心"
         }
       },
       {
         "quote": {
-          "zh": "（客戶評價示例）請替換為客戶對網站或 eDM 項目的評價。",
-          "en": "(Sample testimonial) Replace with a client quote about a website or eDM project."
+          "zh": "Really appreciate your team's effort and designer's creativity in making the program sheet, calendar book and bookmarks. (the magnetic bookmarks would be consider after the event, as we are crazy busy in these two weeks). My boss and I are very impressed about the design, color matching and creativity. Million thanks.",
+          "en": "Really appreciate your team's effort and designer's creativity in making the program sheet, calendar book and bookmarks. (the magnetic bookmarks would be consider after the event, as we are crazy busy in these two weeks). My boss and I are very impressed about the design, color matching and creativity. Million thanks."
         },
         "name": {
-          "zh": "客戶姓名",
-          "en": "Client name"
+          "zh": "Central Office for Volunteer Service",
+          "en": "Central Office for Volunteer Service"
         },
         "org": {
-          "zh": "機構部門",
-          "en": "Organisation"
+          "zh": "Social Welfare Department",
+          "en": "Social Welfare Department"
+        }
+      },
+      {
+        "quote": {
+          "zh": "睇得出designer排個表放左好多心機，幫我唔該佢丫~thank",
+          "en": "睇得出designer排個表放左好多心機，幫我唔該佢丫~thank"
+        },
+        "name": {
+          "zh": "學友社",
+          "en": "學友社"
+        }
+      },
+      {
+        "quote": {
+          "zh": "書冊排版不錯，您們的專業和效率，令人激賞。",
+          "en": "書冊排版不錯，您們的專業和效率，令人激賞。"
+        },
+        "name": {
+          "zh": "東普陀",
+          "en": "東普陀"
+        }
+      },
+      {
+        "quote": {
+          "zh": "Thank you for all the good design and good services !! Much Appreciated !",
+          "en": "Thank you for all the good design and good services !! Much Appreciated !"
+        },
+        "name": {
+          "zh": "Grace",
+          "en": "Grace"
+        }
+      },
+      {
+        "quote": {
+          "zh": "老闆覺得今次設計十分吸引，辛苦你們了！",
+          "en": "老闆覺得今次設計十分吸引，辛苦你們了！"
+        },
+        "name": {
+          "zh": "共融教室",
+          "en": "共融教室"
         }
       }
     ]
@@ -295,8 +331,8 @@
       "en": "Let's talk."
     },
     "text": {
-      "zh": "無論是印刷品、活動製作還是網上項目，我們都樂意為你提供建議及報價。",
-      "en": "Print, events or online — we're happy to advise and quote."
+      "zh": "無論是平面設計、展覽及活動製作還是數位設計項目，我們都樂意為你提供建議及報價。",
+      "en": "Graphic design, events or digital — we're happy to advise and quote."
     },
     "button": {
       "label": {

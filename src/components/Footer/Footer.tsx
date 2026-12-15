@@ -56,13 +56,12 @@ export function Footer({ locale }: { locale: Locale }) {
           <address>
             <span>
               {dict.contact.phone} <a href={`tel:${c.phone.replace(/\s/g, "")}`}>{c.phone}</a>
-              {c.fax && (
-                <>
-                  {" · "}
-                  {dict.contact.fax} {c.fax}
-                </>
-              )}
             </span>
+            {c.fax && (
+              <span>
+                {dict.contact.fax} {c.fax}
+              </span>
+            )}
             <a href={`mailto:${c.email}`}>{c.email}</a>
             <span>{t(c.address, locale)}</span>
           </address>

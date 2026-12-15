@@ -14,6 +14,9 @@
 }
 
 .card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   background: color(bg);
   border-radius: radius(sm);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
@@ -43,7 +46,9 @@
 }
 
 .link {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   padding: space(3);
 }
 
@@ -67,6 +72,7 @@
   align-items: flex-end;
   gap: space(3);
   padding: space(4) space(1) space(1);
+  margin-top: auto;
 }
 
 .title {
@@ -74,11 +80,16 @@
   font-size: text(base);
   font-weight: 500;
   line-height: 1.4;
+  min-height: calc(1.4em * 2);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 
 .meta {
   margin: space(1) 0 0;
-  font-size: text(xs);
+  font-size: text(sm);
   color: color(muted);
 }
 

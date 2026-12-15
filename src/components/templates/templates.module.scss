@@ -18,45 +18,42 @@
 }
 
 .cover {
-  overflow: hidden;
-  border-radius: radius(sm);
-  background: color(surface);
+  /* Gallery container - let the gallery component handle layout and styling */
+  overflow: visible;
+}
 
-  img {
-    width: 100%;
-    height: auto;
-    object-fit: cover;
+.heroGallery {
+  /* Wrapper for gallery in hero section */
+  display: flex;
+  flex-direction: column;
+
+  /* Remove section-style border and padding from gallery in hero context */
+  :global(.gallery) {
+    border-top: none;
+    padding-top: 0;
   }
 }
 
-.layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: space(8);
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: space(5);
 
-  @include down(lg) {
-    grid-template-columns: 1fr;
-    gap: space(6);
+  .hero & {
+    align-self: start;
   }
 }
 
-.body {
+.description {
   font-size: text(lg);
   line-height: 1.9;
 
   p {
     margin: 0 0 space(4);
-  }
-}
 
-.aside {
-  padding: space(5);
-  background: color(surface-soft);
-  border-top: 2px solid color(accent);
-  border-radius: 0 0 radius(sm) radius(sm);
-
-  .hero & {
-    align-self: start;
+    &:last-child {
+      margin-bottom: 0;
+    }
   }
 }
 
@@ -70,6 +67,10 @@
   display: grid;
   gap: 0;
   margin: 0;
+  padding: space(5);
+  background: color(surface-soft);
+  border-top: 2px solid color(accent);
+  border-radius: 0 0 radius(sm) radius(sm);
   font-size: text(sm);
 
   div {

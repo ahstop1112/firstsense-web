@@ -1,13 +1,17 @@
 @use "styles" as *;
 
-.filters {
+.filterWrapper {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
-  gap: space(3) space(5);
+  gap: space(5);
   margin-bottom: space(6);
   padding-bottom: space(5);
   border-bottom: 1px solid color(border);
+}
+
+.filters {
+  display: contents;
 }
 
 .tabs,
@@ -15,14 +19,14 @@
   @include list-reset;
   display: flex;
   flex-wrap: wrap;
-  gap: space(1);
+  gap: space(2);
 }
 
 .tabs a {
   display: inline-block;
   padding: space(2) space(4);
   border-radius: radius(sm);
-  font-size: text(sm);
+  font-size: text(base);
   color: color(muted);
   transition:
     background-color 0.15s,
@@ -40,15 +44,15 @@
 
 .sub {
   grid-column: 1 / -1;
-  gap: space(2);
+  gap: space(3);
 
   a {
     display: inline-block;
-    padding: space(1) space(3);
+    padding: space(2) space(4);
     border: 1px solid color(border);
     border-radius: radius(pill);
     background: color(bg);
-    font-size: text(xs);
+    font-size: text(sm);
     color: color(muted);
 
     &:hover,
@@ -65,6 +69,7 @@
   margin: 0;
   color: color(muted);
   @include mono-label;
+  font-size: text(base);
 }
 
 .empty {

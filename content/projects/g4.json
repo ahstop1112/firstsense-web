@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/project.schema.json",
+  "slug": "g4",
+  "category": "event-production",
+  "subcategory": "product",
+  "title": {
+    "zh": "黃大仙民政事務處 – 慶祝香港特別行政區成立十週年紀念杯",
+    "en": "Wong Tai Sin District Office – HKSAR 10th Anniversary Commemorative Cup"
+  },
+  "summary": {
+    "zh": "禮品訂製項目：黃大仙民政事務處 – 慶祝香港特別行政區成立十週年紀念杯。",
+    "en": "Gift project: Wong Tai Sin District Office – HKSAR 10th Anniversary Commemorative Cup. (Summary TBC)"
+  },
+  "body": [],
+  "year": 2007,
+  "publishedAt": "2026-11-11",
+  "featured": false,
+  "cover": {
+    "src": "/images/projects/g4/cover.png",
+    "alt": {
+      "zh": "黃大仙民政事務處 – 慶祝香港特別行政區成立十週年紀念杯",
+      "en": "Wong Tai Sin District Office – HKSAR 10th Anniversary Commemorative Cup"
+    },
+    "width": 1600,
+    "height": 1513
+  },
+  "gallery": [],
+  "tags": [
+    {
+      "zh": "禮品訂製",
+      "en": "Gift"
+    }
+  ],
+  "details": {
+    "template": "event",
+    "highlights": []
+  }
+}

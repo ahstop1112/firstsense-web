@@ -37,17 +37,27 @@ export function ProjectTemplate({ project, locale }: { project: Project; locale:
     <article className={styles.project} data-testid={`template-${d.template}`}>
       <div className={styles.hero}>
         <div className={styles.cover}>
-          <Image
-            src={project.cover.src}
-            alt={t(project.cover.alt, locale)}
-            width={project.cover.width}
-            height={project.cover.height}
-            sizes="(max-width: 768px) 100vw, 50vw"
-            unoptimized={project.cover.src.endsWith(".svg")}
-            priority
-          />
+          <div className={styles.heroGallery}>
+            <ProjectImageGallery
+              cover={project.cover}
+              gallery={project.gallery}
+              locale={locale}
+              labels={{
+                previousImage: dict.project.previousImage,
+                nextImage: dict.project.nextImage,
+                close: dict.nav.closeMenu,
+                fullscreen: dict.project.fullscreenImage,
+              }}
+            />
+          </div>
         </div>
         <aside className={styles.aside}>
+          {/* Project description */}
+          <div className={styles.description}>
+            {project.body.length > 0 ? project.body.map((p, i) => <p key={i}>{t(p, locale)}</p>) : <p>{t(project.summary, locale)}</p>}
+          </div>
+
+          {/* Project information table */}
           <dl className={styles.specs}>
             {project.client && (
               <div>
@@ -63,30 +73,6 @@ export function ProjectTemplate({ project, locale }: { project: Project; locale:
           {detail}
         </aside>
       </div>
-
-      <div className={styles.layout}>
-        <div className={styles.body}>
-          {project.body.length > 0 ? project.body.map((p, i) => <p key={i}>{t(p, locale)}</p>) : <p>{t(project.summary, locale)}</p>}
-        </div>
-      </div>
-
-      {/* Image gallery slider with cover and gallery images */}
-      <section aria-labelledby="gallery-heading" className={styles.gallerySection}>
-        <h2 id="gallery-heading" className={styles.sectionTitle}>
-          {dict.project.gallery}
-        </h2>
-        <ProjectImageGallery
-          cover={project.cover}
-          gallery={project.gallery}
-          locale={locale}
-          labels={{
-            previousImage: dict.project.previousImage,
-            nextImage: dict.project.nextImage,
-            close: dict.nav.closeMenu,
-            fullscreen: dict.project.fullscreenImage,
-          }}
-        />
-      </section>
     </article>
   );
 }

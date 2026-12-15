@@ -6,18 +6,29 @@
       "template": "print",
       "order": 1,
       "title": {
-        "zh": "印刷品",
-        "en": "Printing Materials"
+        "zh": "平面設計",
+        "en": "Graphic Design"
       },
       "description": {
-        "zh": "由品牌標誌到宣傳單張及小冊子，設計與印刷一手包辦。",
-        "en": "From logos to flyers and brochures — design and print under one roof."
+        "zh": "由標誌、單張到書刊，設計與印刷一手包辦。",
+        "en": "From logos and flyers to publications — design and print under one roof."
       },
       "subcategories": [
         {
+          "slug": "logo",
+          "title": {
+            "zh": "標誌設計",
+            "en": "Logo Design"
+          },
+          "description": {
+            "zh": "品牌標誌及識別設計。",
+            "en": "Logo and brand identity design."
+          }
+        },
+        {
           "slug": "flyer",
           "title": {
-            "zh": "宣傳單張",
+            "zh": "單張",
             "en": "Flyers"
           },
           "description": {
@@ -26,36 +37,14 @@
           }
         },
         {
-          "slug": "logo",
-          "title": {
-            "zh": "標誌設計",
-            "en": "Logo"
-          },
-          "description": {
-            "zh": "品牌標誌及識別設計。",
-            "en": "Logo and brand identity design."
-          }
-        },
-        {
-          "slug": "design",
-          "title": {
-            "zh": "平面設計",
-            "en": "Graphic Design"
-          },
-          "description": {
-            "zh": "各類平面設計項目。",
-            "en": "Graphic design for every format."
-          }
-        },
-        {
           "slug": "brochure",
           "title": {
-            "zh": "小冊子",
-            "en": "Brochures"
+            "zh": "書刊",
+            "en": "Publications"
           },
           "description": {
-            "zh": "公司簡介、產品目錄及小冊子。",
-            "en": "Company profiles, catalogues and brochures."
+            "zh": "刊物、年報及小冊子設計印刷。",
+            "en": "Publications, annual reports and brochures."
           }
         }
       ]
@@ -65,34 +54,34 @@
       "template": "event",
       "order": 2,
       "title": {
-        "zh": "活動及製作",
+        "zh": "展覽及活動製作",
         "en": "Event & Production"
       },
       "description": {
-        "zh": "活動佈置、展覽及產品製作。",
-        "en": "Event setup, exhibitions and product production."
+        "zh": "展覽及活動場地佈置、禮品訂製。",
+        "en": "Exhibition and event setup, and custom gifts."
       },
       "subcategories": [
         {
           "slug": "event",
           "title": {
-            "zh": "活動",
+            "zh": "展覽及活動製作",
             "en": "Events"
           },
           "description": {
-            "zh": "活動策劃、佈置及執行。",
-            "en": "Event planning, setup and execution."
+            "zh": "展覽展板設計、主題場地佈置及印刷用品製作。",
+            "en": "Exhibition panels, themed venue setup and printed event materials."
           }
         },
         {
           "slug": "product",
           "title": {
-            "zh": "產品製作",
-            "en": "Products"
+            "zh": "禮品訂製",
+            "en": "Gifts"
           },
           "description": {
-            "zh": "宣傳品及產品製作。",
-            "en": "Promotional items and product production."
+            "zh": "企業禮品設計及客製化紀念品製作。",
+            "en": "Corporate gift design and custom souvenirs."
           }
         }
       ],
@@ -106,18 +95,18 @@
       "template": "online",
       "order": 3,
       "title": {
-        "zh": "網上",
+        "zh": "數位設計",
         "en": "Online"
       },
       "description": {
-        "zh": "eDM 及網站設計開發。",
-        "en": "eDM and website design and development."
+        "zh": "電子直效郵件及網頁設計。",
+        "en": "eDM and website design."
       },
       "subcategories": [
         {
           "slug": "edm",
           "title": {
-            "zh": "eDM",
+            "zh": "電子直效郵件",
             "en": "eDM"
           },
           "description": {
@@ -128,7 +117,7 @@
         {
           "slug": "website",
           "title": {
-            "zh": "網站",
+            "zh": "網頁",
             "en": "Websites"
           },
           "description": {

@@ -24,8 +24,9 @@ export function Intro({ intro, locale }: { intro: HomePage["intro"]; locale: Loc
           )}
         </div>
         <div className={styles.copy}>
+          {intro.heading && <h3 className={styles.heading}>{t(intro.heading, locale)}</h3>}
           <p className={styles.lead}>{t(intro.lead, locale)}</p>
-          <p className={styles.body}>{t(intro.body, locale)}</p>
+          {intro.body && <p className={styles.body}>{t(intro.body, locale)}</p>}
           {intro.link && (
             <Button href={hrefFor(intro.link.href, locale)} variant="link">
               {t(intro.link.label, locale)}

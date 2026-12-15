@@ -157,15 +157,15 @@ const Spec = z.object({ label: LocalizedString, value: LocalizedString }).strict
 export const PrintDetails = z
   .object({
     template: z.literal("print"),
-    specs: z.array(Spec).min(1).describe("e.g. size, paper, finishing, quantity"),
+    specs: z.array(Spec).default([]).describe("e.g. size, paper, finishing, quantity; empty → TBC"),
   })
   .strict();
 
 export const EventDetails = z
   .object({
     template: z.literal("event"),
-    date: z.iso.date().describe("YYYY-MM-DD"),
-    venue: LocalizedString,
+    date: z.iso.date().optional().describe("YYYY-MM-DD; omit until known"),
+    venue: LocalizedString.optional(),
     videoUrl: z
       .url()
       .regex(/^https:\/\/(www\.)?(youtube\.com|youtu\.be|vimeo\.com)\//, "YouTube or Vimeo URL")
@@ -179,7 +179,7 @@ export const OnlineDetails = z
     template: z.literal("online"),
     liveUrl: z.url().optional(),
     platform: LocalizedString.optional(),
-    deliverables: z.array(LocalizedString).min(1),
+    deliverables: z.array(LocalizedString).default([]),
   })
   .strict();
 
@@ -195,7 +195,7 @@ export const ProjectSchema = z
     summary: LocalizedString.describe("1–2 sentences; used for cards and meta description"),
     body: z.array(LocalizedString).default([]).describe("Paragraphs"),
     client: LocalizedString.optional(),
-    year: z.number().int().min(1990).max(2100),
+    year: z.number().int().min(1990).max(2100).optional().describe("Omit until known — shown as TBC"),
     publishedAt: z.iso.date(),
     featured: z.boolean().default(false),
     cover: ImageAsset,
@@ -247,8 +247,9 @@ export const HomePageSchema = z
       .strict()
       .optional(),
     intro: SectionHeadingSchema.extend({
+      heading: LocalizedString.optional().describe("Red sub-heading above the lead paragraph"),
       lead: LocalizedString,
-      body: LocalizedString,
+      body: LocalizedString.optional(),
       facts: z.array(z.object({ label: LocalizedString, value: LocalizedString }).strict()).default([]),
       link: Cta.optional(),
     }).strict(),
@@ -302,11 +303,21 @@ export const AboutPageSchema = z
     eyebrow: LocalizedString.optional(),
     heading: LocalizedString,
     headingMuted: LocalizedString.optional(),
+    subheading: LocalizedString.optional().describe("Red sub-heading above the intro paragraphs"),
     intro: z.array(LocalizedString).min(1),
-    values: z
-      .array(z.object({ title: LocalizedString, text: LocalizedString }).strict())
-      .default([]),
     image: ImageAsset.optional(),
+    sections: z
+      .array(
+        z
+          .object({
+            heading: LocalizedString,
+            intro: LocalizedString.optional(),
+            items: z.array(z.object({ title: LocalizedString, text: LocalizedString }).strict()).min(1),
+          })
+          .strict(),
+      )
+      .default([])
+      .describe("Titled lists below the intro, e.g. 我們的宗旨 / 一站式服務"),
   })
   .strict();
 

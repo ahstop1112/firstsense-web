@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/project.schema.json",
+  "slug": "lg6",
+  "category": "printing",
+  "subcategory": "logo",
+  "title": {
+    "zh": "國際四方福音會有限公司 –「憶路友里」計劃",
+    "en": "International Church of the Foursquare Gospel – “Memory Lane” Project"
+  },
+  "summary": {
+    "zh": "標誌設計項目：國際四方福音會有限公司 –「憶路友里」計劃。",
+    "en": "Logo Design project: International Church of the Foursquare Gospel – “Memory Lane” Project. (Summary TBC)"
+  },
+  "body": [],
+  "publishedAt": "2026-11-17",
+  "featured": false,
+  "cover": {
+    "src": "/images/projects/lg6/cover.png",
+    "alt": {
+      "zh": "國際四方福音會有限公司 –「憶路友里」計劃",
+      "en": "International Church of the Foursquare Gospel – “Memory Lane” Project"
+    },
+    "width": 1600,
+    "height": 1600
+  },
+  "gallery": [],
+  "tags": [
+    {
+      "zh": "標誌設計",
+      "en": "Logo Design"
+    }
+  ],
+  "details": {
+    "template": "print",
+    "specs": []
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schemas/project.schema.json",
+  "slug": "e1",
+  "category": "event-production",
+  "subcategory": "event",
+  "title": {
+    "zh": "聖公會聖基道兒童院90周年慶典",
+    "en": "SKH St Christopher’s Home 90th Anniversary Celebration"
+  },
+  "summary": {
+    "zh": "展覽及活動製作項目：聖公會聖基道兒童院90周年慶典。",
+    "en": "Event project: SKH St Christopher’s Home 90th Anniversary Celebration. (Summary TBC)"
+  },
+  "body": [],
+  "publishedAt": "2026-11-30",
+  "featured": true,
+  "cover": {
+    "src": "/images/projects/e1/cover.jpg",
+    "alt": {
+      "zh": "聖公會聖基道兒童院90周年慶典",
+      "en": "SKH St Christopher’s Home 90th Anniversary Celebration"
+    },
+    "width": 1600,
+    "height": 1200
+  },
+  "gallery": [
+    {
+      "src": "/images/projects/e1/gallery-0.jpg",
+      "alt": {
+        "zh": "聖公會聖基道兒童院90周年慶典",
+        "en": "SKH St Christopher’s Home 90th Anniversary Celebration"
+      },
+      "width": 2560,
+      "height": 3413
+    },
+    {
+      "src": "/images/projects/e1/gallery-1.jpg",
+      "alt": {
+        "zh": "聖公會聖基道兒童院90周年慶典",
+        "en": "SKH St Christopher’s Home 90th Anniversary Celebration"
+      },
+      "width": 1920,
+      "height": 2560
+    },
+    {
+      "src": "/images/projects/e1/gallery-2.jpg",
+      "alt": {
+        "zh": "聖公會聖基道兒童院90周年慶典",
+        "en": "SKH St Christopher’s Home 90th Anniversary Celebration"
+      },
+      "width": 2560,
+      "height": 3413
+    },
+    {
+      "src": "/images/projects/e1/gallery-3.jpg",
+      "alt": {
+        "zh": "聖公會聖基道兒童院90周年慶典",
+        "en": "SKH St Christopher’s Home 90th Anniversary Celebration"
+      },
+      "width": 2560,
+      "height": 1920
+    }
+  ],
+  "tags": [
+    {
+      "zh": "展覽及活動製作",
+      "en": "Event"
+    }
+  ],
+  "details": {
+    "template": "event",
+    "highlights": []
+  }
+}

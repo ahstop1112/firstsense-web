@@ -8,7 +8,7 @@ test.describe("portfolio listing", () => {
   });
 
   for (const c of content.categories) {
-    test(`category "${c.slug}" only shows its own projects`, async ({ page }) => {
+    test(`category "${c.slug}" shows all projects by default (no subcategory selected)`, async ({ page }) => {
       const expected = content.projects.filter((p) => p.category === c.slug);
       await page.goto(`/zh/portfolio/${c.slug}`);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(c.title.zh);
@@ -19,8 +19,31 @@ test.describe("portfolio listing", () => {
       }
     });
 
+    if (c.subcategories.length > 0) {
+      test(`category "${c.slug}" can toggle subcategory filter on/off`, async ({ page }) => {
+        await page.goto(`/en/portfolio/${c.slug}`);
+        const firstSub = c.subcategories[0]!;
+        const subcategoryButton = page.getByRole("link", { name: firstSub.title.en, exact: true });
+
+        // All projects should be visible initially
+        const allProjectsInCategory = content.projects.filter((p) => p.category === c.slug);
+        await expect(page.getByTestId("project-card")).toHaveCount(allProjectsInCategory.length);
+
+        // Click first subcategory to filter
+        await subcategoryButton.click();
+
+        // Only projects in that subcategory should be visible
+        const filteredProjects = content.projects.filter((p) => p.category === c.slug && p.subcategory === firstSub.slug);
+        await expect(page.getByTestId("project-card")).toHaveCount(filteredProjects.length);
+
+        // Click again to deselect and show all
+        await subcategoryButton.click();
+        await expect(page.getByTestId("project-card")).toHaveCount(allProjectsInCategory.length);
+      });
+    }
+
     for (const s of c.subcategories) {
-      test(`subcategory "${c.slug}/${s.slug}" filters correctly`, async ({ page }) => {
+      test(`direct navigation to subcategory "${c.slug}/${s.slug}" works`, async ({ page }) => {
         const expected = content.projects.filter((p) => p.category === c.slug && p.subcategory === s.slug);
         const res = await page.goto(`/en/portfolio/${c.slug}/${s.slug}`);
         expect(res?.status()).toBe(200);
@@ -56,8 +79,8 @@ test.describe("project detail templates", () => {
         await expect(article.getByRole("heading", { name: "Specifications" })).toBeVisible();
         for (const s of d.specs) await expect(article.getByText(s.value.en, { exact: true })).toBeVisible();
       } else if (d.template === "event") {
-        await expect(article.locator(`time[datetime="${d.date}"]`)).toBeVisible();
-        await expect(article.getByText(d.venue.en, { exact: true })).toBeVisible();
+        if (d.date) await expect(article.locator(`time[datetime="${d.date}"]`)).toBeVisible();
+        if (d.venue) await expect(article.getByText(d.venue.en, { exact: true })).toBeVisible();
       } else {
         await expect(article.getByRole("heading", { name: "Deliverables" })).toBeVisible();
         for (const x of d.deliverables) await expect(article.getByText(x.en, { exact: true })).toBeVisible();

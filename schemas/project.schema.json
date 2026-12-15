@@ -104,6 +104,7 @@
       "description": "Text in every supported locale"
     },
     "year": {
+      "description": "Omit until known — shown as TBC",
       "type": "integer",
       "minimum": 1990,
       "maximum": 2100
@@ -246,7 +247,8 @@
               "const": "print"
             },
             "specs": {
-              "minItems": 1,
+              "default": [],
+              "description": "e.g. size, paper, finishing, quantity; empty → TBC",
               "type": "array",
               "items": {
                 "type": "object",
@@ -295,13 +297,11 @@
                   "value"
                 ],
                 "additionalProperties": false
-              },
-              "description": "e.g. size, paper, finishing, quantity"
+              }
             }
           },
           "required": [
-            "template",
-            "specs"
+            "template"
           ],
           "additionalProperties": false
         },
@@ -313,10 +313,10 @@
               "const": "event"
             },
             "date": {
+              "description": "YYYY-MM-DD; omit until known",
               "type": "string",
               "format": "date",
-              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
-              "description": "YYYY-MM-DD"
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
             },
             "venue": {
               "type": "object",
@@ -366,9 +366,7 @@
             }
           },
           "required": [
-            "template",
-            "date",
-            "venue"
+            "template"
           ],
           "additionalProperties": false
         },
@@ -403,7 +401,7 @@
               "description": "Text in every supported locale"
             },
             "deliverables": {
-              "minItems": 1,
+              "default": [],
               "type": "array",
               "items": {
                 "type": "object",
@@ -427,8 +425,7 @@
             }
           },
           "required": [
-            "template",
-            "deliverables"
+            "template"
           ],
           "additionalProperties": false
         }
@@ -485,7 +482,6 @@
     "subcategory",
     "title",
     "summary",
-    "year",
     "publishedAt",
     "cover",
     "details"

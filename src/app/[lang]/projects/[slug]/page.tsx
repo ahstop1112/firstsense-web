@@ -86,7 +86,7 @@ export default async function ProjectPage({ params }: Props) {
           name: t(project.title, locale),
           description: t(project.summary, locale),
           inLanguage: htmlLang[locale],
-          dateCreated: String(project.year),
+          ...(project.year ? { dateCreated: String(project.year) } : {}),
           datePublished: project.publishedAt,
           image: absoluteUrl(project.cover.src),
           url: absoluteUrl(routes.project(locale, project.slug)),

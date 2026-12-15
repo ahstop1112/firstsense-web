@@ -6,6 +6,7 @@ import type { Crumb } from "@/components/Breadcrumbs/Breadcrumbs";
 import { PageHero } from "@/components/PageHero/PageHero";
 import { Section } from "@/components/ui/Section";
 import { ProjectCard, ProjectGrid } from "@/components/ProjectCard/ProjectCard";
+import { CategoryFilters } from "./CategoryFilters";
 import styles from "./PortfolioListing.module.scss";
 
 interface Props {
@@ -30,40 +31,19 @@ export function PortfolioListing({ locale, eyebrow, heading, intro, projects, cr
       <PageHero eyebrow={eyebrow ?? dict.portfolio.heading} title={heading} intro={intro} crumbs={crumbs} crumbLabel={dict.breadcrumb} />
 
       <Section tone="grey">
-        <nav aria-label={dict.nav.portfolio} className={styles.filters}>
-          <ul className={styles.tabs}>
-            <li>
-              <Link href={routes.portfolio(locale)} aria-current={!activeCategory ? "page" : undefined}>
-                {dict.portfolio.all}
-              </Link>
-            </li>
-            {categories.map((c) => (
-              <li key={c.slug}>
-                <Link
-                  href={routes.category(locale, c.slug)}
-                  aria-current={c.slug === activeCategory && !activeSubcategory ? "page" : undefined}
-                  data-active={c.slug === activeCategory || undefined}
-                >
-                  {t(c.title, locale)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          {current && (
-            <ul className={styles.sub}>
-              {current.subcategories.map((s) => (
-                <li key={s.slug}>
-                  <Link href={routes.subcategory(locale, current.slug, s.slug)} aria-current={s.slug === activeSubcategory ? "page" : undefined}>
-                    {t(s.title, locale)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
+        <div className={styles.filterWrapper}>
+          <CategoryFilters
+            locale={locale}
+            categories={categories}
+            activeCategory={activeCategory}
+            activeSubcategory={activeSubcategory}
+            allLabel={dict.portfolio.all}
+            portfolioLabel={dict.nav.portfolio}
+          />
           <p className={styles.count} data-testid="project-count">
             {dict.portfolio.projectCount(projects.length)}
           </p>
-        </nav>
+        </div>
 
         {projects.length ? (
           <ProjectGrid>

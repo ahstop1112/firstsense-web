@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { content, locales, twoTone } from "./helpers";
+import { features } from "../../src/lib/features";
 
 test.describe("locale routing", () => {
   test("/ redirects to Chinese when there is no language preference", async ({ request }) => {
@@ -62,6 +63,7 @@ test.describe("locale routing", () => {
 });
 
 test.describe("language switcher", () => {
+  test.skip(!features.languageSwitcher, "language switcher hidden (src/lib/features.ts)");
   test("keeps the current page and remembers the choice", async ({ page }) => {
     const p = content.projects[0]!;
     await page.goto(`/zh/projects/${p.slug}`);

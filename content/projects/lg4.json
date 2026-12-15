@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/project.schema.json",
+  "slug": "lg4",
+  "category": "printing",
+  "subcategory": "logo",
+  "title": {
+    "zh": "化粧會培訓學院",
+    "en": "Make-up Training Academy"
+  },
+  "summary": {
+    "zh": "標誌設計項目：化粧會培訓學院。",
+    "en": "Logo Design project: Make-up Training Academy. (Summary TBC)"
+  },
+  "body": [],
+  "publishedAt": "2026-11-19",
+  "featured": false,
+  "cover": {
+    "src": "/images/projects/lg4/cover.png",
+    "alt": {
+      "zh": "化粧會培訓學院",
+      "en": "Make-up Training Academy"
+    },
+    "width": 1600,
+    "height": 1600
+  },
+  "gallery": [],
+  "tags": [
+    {
+      "zh": "標誌設計",
+      "en": "Logo Design"
+    }
+  ],
+  "details": {
+    "template": "print",
+    "specs": []
+  }
+}

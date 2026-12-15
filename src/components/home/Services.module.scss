@@ -42,7 +42,7 @@
   align-self: start;
   padding-top: space(1);
   font-family: var(--font-mono);
-  font-size: text(xs);
+  font-size: text(sm);
   color: color(accent);
 }
 
@@ -86,7 +86,7 @@
     border: 1px solid color(border);
     border-radius: radius(pill);
     background: color(bg);
-    font-size: text(xs);
+    font-size: text(sm);
     color: color(muted);
     transition:
       border-color 0.15s,

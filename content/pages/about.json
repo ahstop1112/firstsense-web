@@ -2,52 +2,128 @@
   "$schema": "../../schemas/page-about.schema.json",
   "seo": {
     "description": {
-      "zh": "認識創視設計的團隊及服務理念。",
-      "en": "Meet the team behind First Sense Design and how we work."
+      "zh": "創視設計成立於1995年，是香港傷殘青年協會首個自負盈虧的社會企業，提供平面設計、禮品訂製、展覽及活動製作、印刷及網頁設計服務。",
+      "en": "Founded in 1995, First Sense Design is the first self-financing social enterprise of the HKFHY, offering graphic design, gifts, event production, printing and web design."
     }
   },
-  "eyebrow": {
+  "heading": {
     "zh": "關於我們",
     "en": "About us"
   },
-  "heading": {
-    "zh": "以設計",
-    "en": "Design that"
-  },
-  "headingMuted": {
-    "zh": "成就所長。",
-    "en": "brings out the best."
+  "subheading": {
+    "zh": "每一個點，都是極致視覺的綻放",
+    "en": "Every dot, a burst of visual excellence"
   },
   "intro": [
     {
-      "zh": "（示範內容）創視是一間位於香港的創意製作公司。",
-      "en": "(Sample copy) First Sense Creative is a Hong Kong creative production studio."
+      "zh": "創視設計成立於1995年，是一間以商業市場標準為主導的高品質平面設計公司。作為香港傷殘青年協會（傷青會）首個自負盈虧的社會企業，我們集結了一群具備豐富經驗與市場敏銳度的殘疾設計師。我們憑藉紮實的專業實力、誠懇的服務態度以及靈活的推廣策略，贏得政府部門、非政府機構、中小企業及國際品牌的長期訂單。",
+      "en": "Founded in 1995, First Sense Design is a high-quality graphic design studio held to commercial-market standards. As the first self-financing social enterprise of the Hong Kong Federation of Handicapped Youth (HKFHY), we bring together experienced, market-savvy designers with disabilities. Solid expertise, sincere service and flexible promotional strategies have earned us long-term work from government departments, NGOs, SMEs and international brands."
     },
     {
-      "zh": "（示範內容）我們由設計到製作一手包辦，確保品質一致。",
-      "en": "(Sample copy) We handle everything from design to production for consistent quality."
+      "zh": "我們的標誌由五個圓點組成，代表人類的五感（視、聽、嗅、味、觸）。視覺位居核心，象徵「視覺美學」是創視設計最強大的專業核心。若由俯瞰角度觀看，標誌亦如同設計師圍繞著桌面專注工作的剪影——這正是我們團隊每天以專業、嚴謹、一絲不苟的態度對待每一份客戶訂單的真實寫照。",
+      "en": "Our logo is made of five dots representing the five human senses — sight, hearing, smell, taste and touch. Sight sits at the centre, because visual aesthetics is our strongest expertise. Seen from above, the logo also resembles designers gathered around a desk, absorbed in their work — a true picture of the professional, rigorous care our team gives every order, every day."
     }
   ],
-  "values": [
+  "sections": [
     {
-      "title": {
-        "zh": "一站式",
-        "en": "One-stop"
+      "heading": {
+        "zh": "我們的宗旨",
+        "en": "Our mission"
       },
-      "text": {
-        "zh": "設計、印刷、製作同一團隊跟進。",
-        "en": "Design, print and production by one team."
-      }
+      "items": [
+        {
+          "title": {
+            "zh": "專業立足，自力更生",
+            "en": "Professional and self-reliant"
+          },
+          "text": {
+            "zh": "為殘疾設計師提供專業舞台，以市場競爭力證明專業價值，從品牌視覺、多媒體宣傳到展覽場地佈置，提供一站式、高性價比的設計與印刷解決方案。",
+            "en": "We give designers with disabilities a professional stage to prove their value through market competitiveness — offering one-stop, cost-effective design and print solutions from brand identity and multimedia promotion to exhibition setup."
+          }
+        },
+        {
+          "title": {
+            "zh": "持續發展，誠信營運",
+            "en": "Sustainable and trustworthy"
+          },
+          "text": {
+            "zh": "以自負盈虧的商業模式營運，提供穩定且持續的高品質設計服務。",
+            "en": "Run on a self-financing business model, we deliver stable, sustained, high-quality design services."
+          }
+        },
+        {
+          "title": {
+            "zh": "攜手共創雙贏價值",
+            "en": "Creating shared value"
+          },
+          "text": {
+            "zh": "用卓越的設計作品，向社會各界證明能力超越障礙。與客戶建立長期夥伴關係，幫助品牌建立鮮明形象，同時推動多元包容（DEI）的社會價值。",
+            "en": "Through outstanding work, we show that ability goes beyond disability. We build long-term partnerships that give brands a distinctive image while advancing diversity, equity and inclusion (DEI)."
+          }
+        }
+      ]
     },
     {
-      "title": {
-        "zh": "準時",
-        "en": "On time"
+      "heading": {
+        "zh": "一站式專業設計與製作服務",
+        "en": "One-stop design and production"
       },
-      "text": {
-        "zh": "清晰時間表，準時交付。",
-        "en": "Clear timelines, delivered on schedule."
-      }
+      "intro": {
+        "zh": "我們靈活配合客戶的推廣策略與預算控制，提供多元化的宣傳解決方案：",
+        "en": "We adapt to each client's promotional strategy and budget with a wide range of solutions:"
+      },
+      "items": [
+        {
+          "title": {
+            "zh": "平面設計",
+            "en": "Graphic design"
+          },
+          "text": {
+            "zh": "品牌視覺識別、宣傳單張、海報、刊物及年報設計",
+            "en": "Brand identity, flyers, posters, publications and annual reports"
+          }
+        },
+        {
+          "title": {
+            "zh": "禮品訂製",
+            "en": "Custom gifts"
+          },
+          "text": {
+            "zh": "企業禮品設計、客製化紀念品製作",
+            "en": "Corporate gift design and custom souvenirs"
+          }
+        },
+        {
+          "title": {
+            "zh": "展覽及活動製作",
+            "en": "Exhibition & event production"
+          },
+          "text": {
+            "zh": "展覽展板設計、主題場地佈置與印刷用品製作",
+            "en": "Exhibition panels, themed venue setup and printed materials"
+          }
+        },
+        {
+          "title": {
+            "zh": "專業印刷服務",
+            "en": "Professional printing"
+          },
+          "text": {
+            "zh": "各類宣傳品印刷、材質選配與品質監控",
+            "en": "Printing for all promotional materials, material selection and quality control"
+          }
+        },
+        {
+          "title": {
+            "zh": "網頁及數位設計",
+            "en": "Web & digital design"
+          },
+          "text": {
+            "zh": "UI/UX 網頁介面設計、網頁前端編寫、社群媒體視覺",
+            "en": "UI/UX design, front-end development and social media visuals"
+          }
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schemas/project.schema.json",
+  "slug": "e2",
+  "category": "event-production",
+  "subcategory": "event",
+  "title": {
+    "zh": "香港社會服務聯會「2025年國際復康日」",
+    "en": "HKCSS – International Day of Persons with Disabilities 2025"
+  },
+  "summary": {
+    "zh": "展覽及活動製作項目：香港社會服務聯會「2025年國際復康日」。",
+    "en": "Event project: HKCSS – International Day of Persons with Disabilities 2025. (Summary TBC)"
+  },
+  "body": [],
+  "year": 2025,
+  "publishedAt": "2026-11-24",
+  "featured": true,
+  "cover": {
+    "src": "/images/projects/e2/cover.jpg",
+    "alt": {
+      "zh": "香港社會服務聯會「2025年國際復康日」",
+      "en": "HKCSS – International Day of Persons with Disabilities 2025"
+    },
+    "width": 1600,
+    "height": 1200
+  },
+  "gallery": [
+    {
+      "src": "/images/projects/e2/gallery-0.jpg",
+      "alt": {
+        "zh": "香港社會服務聯會「2025年國際復康日」",
+        "en": "HKCSS – International Day of Persons with Disabilities 2025"
+      },
+      "width": 2560,
+      "height": 1920
+    },
+    {
+      "src": "/images/projects/e2/gallery-1.jpg",
+      "alt": {
+        "zh": "香港社會服務聯會「2025年國際復康日」",
+        "en": "HKCSS – International Day of Persons with Disabilities 2025"
+      },
+      "width": 2560,
+      "height": 3413
+    },
+    {
+      "src": "/images/projects/e2/gallery-2.jpg",
+      "alt": {
+        "zh": "香港社會服務聯會「2025年國際復康日」",
+        "en": "HKCSS – International Day of Persons with Disabilities 2025"
+      },
+      "width": 2560,
+      "height": 3413
+    },
+    {
+      "src": "/images/projects/e2/gallery-3.jpg",
+      "alt": {
+        "zh": "香港社會服務聯會「2025年國際復康日」",
+        "en": "HKCSS – International Day of Persons with Disabilities 2025"
+      },
+      "width": 2560,
+      "height": 1920
+    }
+  ],
+  "tags": [
+    {
+      "zh": "展覽及活動製作",
+      "en": "Event"
+    }
+  ],
+  "details": {
+    "template": "event",
+    "highlights": []
+  }
+}

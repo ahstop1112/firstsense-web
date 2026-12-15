@@ -1,5 +1,5 @@
 package-lock.json
-node_modulesnode_modules
+node_modules
 .next
 out
 next-env.d.ts
@@ -8,4 +8,8 @@ next-env.d.ts
 /playwright-report
 /blob-report
 .env*.local
-node_modules
+# Temporary migration and analysis reports
+.phase*-report.md
+.ui-polish-report.md
+scripts/.dry-run-report.json
+scripts/.phase3-apply-log.txt
