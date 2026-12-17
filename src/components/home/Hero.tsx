@@ -4,7 +4,6 @@ import { getCategories, getProjects, type HomePage } from "@/content";
 import { getDictionary, t, type Locale } from "@/i18n";
 import { hrefFor, routes } from "@/lib/routes";
 import { Button } from "@/components/ui/Button";
-import { Halftone } from "@/components/ui/Halftone";
 import { joiner } from "@/lib/text";
 import styles from "./Hero.module.scss";
 
@@ -14,7 +13,7 @@ export function Hero({ hero, clients, locale }: { hero: HomePage["hero"]; client
 
   return (
     <section className={styles.hero} data-tone="dark" aria-labelledby="hero-heading" data-testid="home-hero">
-      <Halftone variant="hero" />
+
       <div className={styles.inner}>
         <div className={styles.copy}>
           <p className={styles.eyebrow}>{t(hero.eyebrow, locale)}</p>

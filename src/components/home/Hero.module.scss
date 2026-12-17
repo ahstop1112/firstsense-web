@@ -1,37 +1,86 @@
 @use "styles" as *;
 
+@keyframes subtleDrift {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(2px, -1px);
+  }
+  50% {
+    transform: translate(0, 2px);
+  }
+  75% {
+    transform: translate(-2px, -1px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
 .hero {
   position: relative;
   overflow: hidden;
-  background: color(dark);
+  width: 100vw;
+  margin-left: calc(-1 * ((100vw - 100%) / 2));
+  background: color(dark) url(/images/hero/firstsense-hero-background.svg) center 40% / cover no-repeat;
   color: color(on-dark);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: subtleDrift 160s ease-in-out infinite;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.24);
+    pointer-events: none;
+    z-index: 0;
+  }
 }
 
 .inner {
   @include container;
   position: relative;
+  z-index: 1;
   min-height: min(44rem, calc(100svh - var(--header-height) - 4.5rem));
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
+  align-items: center;
   gap: space(8);
   padding-block: space(9) space(6);
+  text-align: center;
+
+  @include down(md) {
+    gap: space(4);
+    padding-block: space(6) space(4);
+  }
 }
 
 .copy {
-  max-width: 34rem;
+  max-width: 42rem;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: space(5);
+
+  @include down(md) {
+    gap: space(3);
+  }
 }
 
 .eyebrow {
-  margin: 0;
+  margin: 0 0 space(4) 0;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: space(2);
-  color: color(on-dark-muted);
+  color: #ffffff;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   @include mono-label;
 
   &::before {
@@ -41,38 +90,67 @@
     border-radius: 50%;
     background: color(accent);
   }
+
+  @include down(md) {
+    max-width: 80%;
+    margin-bottom: space(2);
+  }
 }
 
 .title {
   margin: 0;
   font-size: text(5xl);
   line-height: 1.2;
+  color: color(accent-hover);
+
+  @include down(md) {
+    font-size: clamp(2.75rem, 5vw, 2.5rem);
+    line-height: 1.25;
+  }
 }
 
 .muted {
-  color: color(on-dark-muted);
+  color: #ffffff;
   font-weight: 500;
 }
 
 .text {
   margin: 0;
-  max-width: 28rem;
-  color: color(on-dark-muted);
+  max-width: 32rem;
+  color: #ffffff;
+  font-size: text(base);
+
+  @include down(md) {
+    max-width: 80%;
+    padding-inline: space(2);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
 }
 
 .actions {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: space(5);
   margin-top: space(2);
+  flex-wrap: wrap;
 }
 
 .footerRow {
+  position: relative;
+  z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: space(5);
   flex-wrap: wrap;
+  width: 100%;
+
+  @include down(md) {
+    gap: 0;
+    align-items: center;
+  }
 }
 
 .quick {
@@ -80,7 +158,7 @@
   display: flex;
   gap: space(3);
   font-size: text(sm);
-  color: color(on-dark-muted);
+  color: #ffffff;
 
   li + li::before {
     content: "·";
@@ -88,6 +166,19 @@
   }
   a:hover {
     color: color(on-dark);
+  }
+
+  @include down(md) {
+    gap: space(2);
+    text-align: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 0 auto;
+
+    li + li::before {
+      content: "·";
+      margin-right: space(2);
+    }
   }
 }
 
@@ -102,9 +193,15 @@
   backdrop-filter: blur(6px);
   max-width: 22rem;
   transition: border-color 0.2s;
+  position: relative;
+  z-index: 1;
 
   &:hover {
     border-color: color(accent);
+  }
+
+  @include down(md) {
+    display: none;
   }
 }
 
@@ -113,11 +210,12 @@
   height: 48px;
   object-fit: cover;
   border-radius: 2px;
+  flex-shrink: 0;
 }
 
 .latestLabel {
   display: block;
-  color: color(on-dark-muted);
+  color: #ffffff;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.18em;
@@ -128,11 +226,17 @@
   display: block;
   font-size: text(sm);
   line-height: 1.4;
+  color: #ffffff;
 }
 
 .clients {
   position: relative;
   border-top: 1px solid color(dark-border);
+  z-index: 2;
+
+  @include down(md) {
+    display: none;
+  }
 }
 
 .clientsInner {
@@ -144,22 +248,30 @@
   flex-wrap: wrap;
   padding-block: space(5);
   font-size: text(sm);
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(4px);
 
   p {
     margin: 0;
+    color: #ffffff;
   }
   ul {
     @include list-reset;
     display: flex;
     gap: space(7);
-    color: color(on-dark-muted);
+    color: #ffffff;
     @include mono-label;
     letter-spacing: 0.08em;
   }
 
   @include down(md) {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
     ul {
       gap: space(5);
+      flex-wrap: wrap;
+      justify-content: center;
     }
   }
 }
