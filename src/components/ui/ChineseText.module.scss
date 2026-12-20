@@ -1,0 +1,9 @@
+@use "styles" as *;
+
+.keepWord {
+  display: inline-block;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+  vertical-align: baseline;
+}

@@ -32,4 +32,7 @@
   margin: 0;
   max-width: 40rem;
   color: color(on-dark-muted);
+  word-break: normal;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
 }

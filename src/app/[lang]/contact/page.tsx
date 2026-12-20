@@ -55,6 +55,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
         titleMuted={contact.headingMuted && t(contact.headingMuted, locale)}
         intro={t(contact.intro, locale)}
         crumbLabel={dict.breadcrumb}
+        locale={locale}
         crumbs={[
           { label: dict.nav.home, href: routes.home(locale) },
           { label: dict.nav.contact, href: routes.contact(locale) },

@@ -5,6 +5,7 @@ import { routes } from "@/lib/routes";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Icon } from "@/components/ui/Icon";
+import { ChineseText } from "@/components/ui/ChineseText";
 import styles from "./Services.module.scss";
 
 export function Services({ services, locale }: { services: HomePage["services"]; locale: Locale }) {
@@ -23,6 +24,9 @@ export function Services({ services, locale }: { services: HomePage["services"];
                 {c.badge && <span className={styles.badge}>{t(c.badge, locale)}</span>}
               </h3>
               <p lang={other === "zh" ? "zh-Hant-HK" : "en"}>{t(c.title, other)}</p>
+              <p className={styles.description} lang={locale === "zh" ? "zh-Hant-HK" : "en"}>
+                <ChineseText locale={locale}>{t(c.description, locale)}</ChineseText>
+              </p>
             </div>
             <ul className={styles.chips}>
               {c.subcategories.map((s) => (

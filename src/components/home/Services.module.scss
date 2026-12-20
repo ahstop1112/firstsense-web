@@ -65,6 +65,18 @@
   }
 }
 
+.description {
+  margin: space(2) 0 0 !important;
+  color: color(fg);
+  font-size: text(base);
+  font-weight: 400;
+  letter-spacing: 0;
+  word-break: normal;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  line-height: 1.6;
+}
+
 .badge {
   padding: 2px space(2);
   border: 1px solid color(accent);

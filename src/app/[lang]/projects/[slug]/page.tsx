@@ -55,6 +55,7 @@ export default async function ProjectPage({ params }: Props) {
         title={t(project.title, locale)}
         intro={t(project.summary, locale)}
         crumbLabel={dict.breadcrumb}
+        locale={locale}
         crumbs={[
           { label: dict.nav.home, href: routes.home(locale) },
           { label: t(category.title, locale), href: routes.category(locale, category.slug) },

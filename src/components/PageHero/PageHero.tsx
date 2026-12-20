@@ -2,6 +2,8 @@ import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs/Breadcrumbs";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { Halftone } from "@/components/ui/Halftone";
 import { joiner } from "@/lib/text";
+import { ChineseText } from "@/components/ui/ChineseText";
+import type { Locale } from "@/i18n";
 import styles from "./PageHero.module.scss";
 
 interface Props {
@@ -11,11 +13,12 @@ interface Props {
   intro?: string;
   crumbs: Crumb[];
   crumbLabel: string;
+  locale?: Locale;
   children?: React.ReactNode;
 }
 
 /** Dark band at the top of every inner page: breadcrumbs, eyebrow, two-tone h1. */
-export function PageHero({ eyebrow, title, titleMuted, intro, crumbs, crumbLabel, children }: Props) {
+export function PageHero({ eyebrow, title, titleMuted, intro, crumbs, crumbLabel, locale, children }: Props) {
   return (
     <header className={styles.hero} data-tone="dark">
       <Halftone variant="corner" />
@@ -31,7 +34,11 @@ export function PageHero({ eyebrow, title, titleMuted, intro, crumbs, crumbLabel
             </>
           )}
         </h1>
-        {intro && <p className={styles.intro}>{intro}</p>}
+        {intro && (
+          <p className={styles.intro}>
+            {locale ? <ChineseText locale={locale}>{intro}</ChineseText> : intro}
+          </p>
+        )}
         {children}
       </div>
     </header>

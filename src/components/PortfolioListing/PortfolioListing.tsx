@@ -52,7 +52,7 @@ export function PortfolioListing({
 
   return (
     <>
-      <PageHero eyebrow={eyebrow ?? dict.portfolio.heading} title={heading} intro={intro} crumbs={crumbs} crumbLabel={dict.breadcrumb} />
+      <PageHero eyebrow={eyebrow ?? dict.portfolio.heading} title={heading} intro={intro} crumbs={crumbs} crumbLabel={dict.breadcrumb} locale={locale} />
 
       <Section tone="grey">
         <div className={styles.filterWrapper}>

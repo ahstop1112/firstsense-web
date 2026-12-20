@@ -7,6 +7,8 @@ import { buildMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero/PageHero";
 import { Section } from "@/components/ui/Section";
 import { joiner } from "@/lib/text";
+import { renderChineseText } from "@/components/ui/ChineseText";
+import chineseTextStyles from "@/components/ui/ChineseText.module.scss";
 import styles from "./page.module.scss";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">) {
@@ -27,6 +29,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         title={t(about.heading, locale)}
         titleMuted={about.headingMuted && t(about.headingMuted, locale)}
         crumbLabel={dict.breadcrumb}
+        locale={locale}
         crumbs={[
           { label: dict.nav.home, href: routes.home(locale) },
           { label: dict.nav.about, href: routes.about(locale) },
@@ -36,7 +39,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         <div className={styles.intro}>
           {about.subheading && <h2 className={styles.subheading}>{t(about.subheading, locale)}</h2>}
           {about.intro.map((p, i) => (
-            <p key={i}>{t(p, locale)}</p>
+            <p key={i}>{renderChineseText(t(p, locale), locale, chineseTextStyles)}</p>
           ))}
         </div>
         {about.image && (
@@ -59,7 +62,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
               {s.items.map((v, i) => (
                 <li key={i}>
                   <h3>{t(v.title, locale)}</h3>
-                  <p>{t(v.text, locale)}</p>
+                  <p>{renderChineseText(t(v.text, locale), locale, chineseTextStyles)}</p>
                 </li>
               ))}
             </ul>
